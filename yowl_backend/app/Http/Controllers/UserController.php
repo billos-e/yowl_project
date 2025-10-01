@@ -12,7 +12,7 @@ class UserController extends Controller
      */
     public function index()
     {
-        //
+        return User::all();
     }
 
     /**
@@ -20,7 +20,20 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'username' => 'required|string|min:3|max:20',
+            'email' => 'required|email|unique:users,email',
+            'birthday' => 'required',
+            'password' => 'required|string|min:6',
+        ]);
+
+        User::create([
+            'username' => $request->username,
+            'email' => $request->email,
+            'birthday' => $request->birthday,
+            'password' => password_hash($request->password,PASSWORD_DEFAULT),
+        ]);
+        return 'Okay';
     }
 
     /**
