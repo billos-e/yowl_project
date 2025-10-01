@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -31,7 +32,7 @@ class UserController extends Controller
             'username' => $request->username,
             'email' => $request->email,
             'birthday' => $request->birthday,
-            'password' => password_hash($request->password,PASSWORD_DEFAULT),
+            'password' => Hash::make($request->password,PASSWORD_DEFAULT),
         ]);
         return 'Okay';
     }
