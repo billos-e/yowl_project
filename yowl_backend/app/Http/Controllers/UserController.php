@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
@@ -46,7 +47,7 @@ class UserController extends Controller
      */
     public function show($id)
     {
-        return User::find($id);
+        return User::findOrFail($id);
     }
 
     /**
@@ -54,9 +55,9 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
 
-        // if($user->id !== Auth::id() and !$user->is_admin) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
+        if($user->id !== Auth::id()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
         $validatedData = $request->validate([
             'username' => 'string|min:3|max:20',
@@ -77,8 +78,8 @@ class UserController extends Controller
      */
     public function change_password(Request $request, $id)
     {
-        $user = User::find($id);
-        // if($user->id !== Auth::id()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
+        $user = User::findOrFail($id);
+        if($user->id !== Auth::id()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
         $validatedData = $request->validate([
             'password' => 'required|string|min:6',
@@ -101,8 +102,8 @@ class UserController extends Controller
      */
     public function toggle_role(Request $request, $id)
     {
-        // if(!Auth::is_admin()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
-        $user = User::find($id);
+        $user = User::findOrFail($id);
+        if(!boolval(Auth::user()->is_admin)) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
 
         $user->is_admin = $request->boolean('is_admin');
@@ -120,9 +121,9 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
+        if($user->id !== Auth::id() and !boolval(Auth::user()->is_admin)) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
-        // if($user->id !== Auth::id() and !$user->is_admin) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
         $user->delete();
 
