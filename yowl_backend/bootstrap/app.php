@@ -12,7 +12,7 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->statefulApi(); //Authenfication de la manière suivante : front end au courant des infos cruciales via les cookies; il va falloir les accepter
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

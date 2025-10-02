@@ -49,6 +49,8 @@ return [
 
     'expiration' => null,
 
+    'prefix' => 'api', // plus besoin d'ajouter /api à url de base côté front
+
     /*
     |--------------------------------------------------------------------------
     | Token Prefix
