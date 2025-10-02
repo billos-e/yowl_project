@@ -4,6 +4,28 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\UserController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AvisController;
+
+
+
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+Route::get('/avis', [AvisController::class, 'index']);
+Route::get('/avis/{avis}', [AvisController::class, 'show']);
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/user', function (Request $request) {
+        return $request->user();
+    });
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::post('/avis', [AvisController::class, 'store']);
+    Route::put('/avis/{avis}', [AvisController::class, 'update']);
+    Route::delete('/avis/{avis}', [AvisController::class, 'destroy']);
+
+
+});
+
 
 Route::prefix('/user')->controller(UserController::class)->name('user.')->group(function() {
 
@@ -21,13 +43,4 @@ Route::prefix('/user')->controller(UserController::class)->name('user.')->group(
         Route::put('/{id}/toggle_role', 'toggle_role')->name('toggle_role');
     });
 });
-
-Route::controller(AuthController::class)->group(function() {
-
-    Route::post('/login', 'login');
-    Route::post('/register', 'register');
-
-    Route::post('/logout', 'logout')->middleware('auth:sanctum');
-});
-
 
