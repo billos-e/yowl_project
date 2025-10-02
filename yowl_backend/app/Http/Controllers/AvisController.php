@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Avis;
+use Illuminate\Http\Request;
+use Embed\Embed;
+
+class AvisController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     */
+    public function index()
+    {
+        return Avis::with('user', 'replies.user')
+            ->whereNull('parent_id')
+            ->latest()
+            ->get();
+    }
+
+    /**
+     * Show the form for creating a new resource.
+     */
+    public function create()
+    {
+        //
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'title'     => 'nullable|string',
+            'content'     => 'required|string',
+            'site_url' => 'nullable|url',
+            'parent_id'   => 'nullable|integer'
+        ]);
+        $embed = new Embed();
+
+        if($request->site_url) {
+            $info = $embed->get($request->site_url);
+            $urle= $info->image;
+        }
+
+
+        $avis = Avis::create([
+            'user_id'     => auth()->id(), // qui a posté
+            'title' => $validated['title'] ?? null,
+            'content'     => $validated['content'],
+            'site_url' => $validated['site_url'] ?? null,
+            'site_title' => $info->title ?? null,
+            'site_image' => $info->image ?? null,
+            'parent_id'   => $validated['parent_id'] ?? null,
+        ]);
+
+        return response()->json($avis, 201);
+    }
+
+    /**
+     * Display the specified resource.
+     */
+    public function show(Avis $avis)
+    {
+        return response()->json($avis, 201);
+
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
+    public function edit(Avis $avis)
+    {
+        //
+    }
+
+    /**
+     * Update the specified resource in storage.
+     */
+    public function update(Request $request, Avis $avis)
+    {
+
+        if ($avis->user_id !== auth()->id()) {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $validated = $request->validate([
+            'content' => 'required|string'
+        ]);
+
+        $avis->update($validated);
+
+        return response()->json($avis);
+
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     */
+    public function destroy(Avis $avis)
+    {
+        if ($avis->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+            return response()->json(['message' => 'Unauthorized'], 403);
+        }
+
+        $avis->delete();
+
+        return response()->json(['message' => 'Deleted successfully']);
+    }
+}
