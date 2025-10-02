@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('username');
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
-            $table->timestamp('birthday')->nullable();
+            $table->date('birthday');
             $table->string('password');
             $table->boolean('is_admin')->default(false);
             $table->rememberToken();
