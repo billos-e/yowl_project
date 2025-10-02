@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Avis;
 use Illuminate\Http\Request;
 use Embed\Embed;
+use App\Models\User;
 
 class AvisController extends Controller
 {
@@ -17,6 +18,16 @@ class AvisController extends Controller
             ->whereNull('parent_id')
             ->latest()
             ->get();
+    }
+
+    public function getAvisByUser(User $user)
+    {
+
+        return response()->json($user->avis()
+            ->with( 'replies.user')
+            ->whereNull('parent_id')
+            ->latest()
+            ->get(), 201);
     }
 
     /**
