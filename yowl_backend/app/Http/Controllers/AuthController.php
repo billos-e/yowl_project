@@ -12,14 +12,17 @@ class AuthController extends Controller
     public function register(Request $request)
     {
         $request->validate([
-            'name'     => 'required|string|max:255',
-            'email'    => 'required|string|email|unique:users',
-            'password' => 'required|string|min:8|confirmed',
+
+            'username' => 'required|string|min:3|max:20',
+            'email' => 'required|email|unique:users,email',
+            'birthday' => 'required|date',
+            'password' => 'required|string|min:6',
         ]);
 
         $user = User::create([
-            'name'     => $request->name,
-            'email'    => $request->email,
+            'username' => $request->username,
+            'email' => $request->email,
+            'birthday' => $request->birthday,
             'password' => Hash::make($request->password),
         ]);
 
@@ -43,7 +46,9 @@ class AuthController extends Controller
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             throw ValidationException::withMessages([
+
                 'email' => ['The provided credentials are incorrect.'],
+
             ]);
         }
 
