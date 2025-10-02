@@ -1,7 +1,7 @@
 import axios from "axios";
 import config from "./config.js";
 
-const  { base_url }  = config ;
+const  base_url  = config.apiBaseURL ;
 
 function getToken() {
     const user = JSON.parse(localStorage.getItem("user"));
