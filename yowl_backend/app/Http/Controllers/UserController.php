@@ -47,7 +47,10 @@ class UserController extends Controller
      */
     public function show($id)
     {
-        return User::findOrFail($id);
+        $user = User::find($id);
+        if(!$user) return response()->json(['message' => 'User not found'], 404);
+
+        return $user;
     }
 
     /**
@@ -55,7 +58,8 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $user = User::findOrFail($id);
+        $user = User::find($id);
+        if(!$user) return response()->json(['message' => 'User not found'], 404);
 
         if($user->id !== Auth::id()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
@@ -78,7 +82,9 @@ class UserController extends Controller
      */
     public function change_password(Request $request, $id)
     {
-        $user = User::findOrFail($id);
+        $user = User::find($id);
+        if(!$user) return response()->json(['message' => 'User not found'], 404);
+
         if($user->id !== Auth::id()) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
         $validatedData = $request->validate([
@@ -102,9 +108,10 @@ class UserController extends Controller
      */
     public function toggle_role(Request $request, $id)
     {
-        $user = User::findOrFail($id);
-        if(!boolval(Auth::user()->is_admin)) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
+        $user = User::find($id);
+        if(!$user) return response()->json(['message' => 'User not found'], 404);
 
+        if(!boolval(Auth::user()->is_admin)) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
         $user->is_admin = $request->boolean('is_admin');
         $user->save();
@@ -121,7 +128,9 @@ class UserController extends Controller
      */
     public function destroy($id)
     {
-        $user = User::findOrFail($id);
+        $user = User::find($id);
+        if(!$user) return response()->json(['message' => 'User not found'], 404);
+
         if($user->id !== Auth::id() and !boolval(Auth::user()->is_admin)) return response()->json(['message' => 'Your are not allowed to do this action'], 403);
 
 
