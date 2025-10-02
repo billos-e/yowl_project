@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HelloWorld from '../components/HelloWorld.vue'
+import TestItem from '../components/TestItem.vue'
 
 
 const router = createRouter({
@@ -9,6 +10,11 @@ const router = createRouter({
 			path: "/home",
 			name: "home",
 			component: HelloWorld,
+		},		
+		{
+			path: "/",
+			name: "test",
+			component: TestItem,
 		},		
 	],
 
