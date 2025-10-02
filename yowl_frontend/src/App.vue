@@ -1,5 +1,40 @@
 <script setup>
 import HelloWorld from './components/HelloWorld.vue'
+import authstor from './api/auth.js'
+import {onMounted} from "vue";
+import api from "./api/utils.js"
+
+
+ const login = {
+
+
+   email:'josueddsaltyfffuuffffomoedddnragbo@gmail.com',
+   password:'12345678',
+
+
+ }
+
+const data = {
+
+  title:'josueddsaltyfffuuffffomoedddnragbo@gmail.com',
+  site_url:'https://www.figma.com/design/FGfQ9tYZtho6hK3RPThs9p/Page-personnel-et-page-unique-d-avis?node-id=298-746&t=I0QMUXJpJsG3Uhdy-0',
+  content:'josueddsaltyfffuuffffomoedddnragbo@gmail.com',
+
+}
+
+ onMounted( async () => {
+
+         const res=  await api.post("/avis", data)
+   console.log(res.data)
+
+
+
+ }
+
+ )
+
+
+
 </script>
 
 <template>
