@@ -24,7 +24,7 @@ class AuthUserRequest extends FormRequest
         return [
             'username' => 'required|string|max:50',
             'email' => 'required|email|unique:users,email',
-            'password' => 'required|string|min:6|confirmed'
+            'password' => 'required|string|min:6'
         ];
     }
 }
