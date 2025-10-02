@@ -1,9 +1,4 @@
-import axios from "axios";
-import config from "./config";
 import api from "./utils";
-
-const { baseUrl } = config ;
-
 
 export default {
 
