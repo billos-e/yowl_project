@@ -1,14 +1,18 @@
 import { defineStore } from 'pinia'
-import api from "@/api/utils";
-import { register, login, logout } from "@/api/auth"
+import api from '../api/utils';
+// import { register, login, logout } from "@/api/auth"
 
-export const useBoardStore = defineStore('board', {
+export const usersStore = defineStore('board', {
     state: () => ({
-    users: [], 
-    currentUser: null,
-  }),
-  actions: {
-    
-  }
+        users: [], 
+        currentUser: null,
+    }),
+    actions: {
+        async fetchAllUsers() {
+            const users = await api.get('/user')
+            
+            this.users = users.data;
+        },
+    },
 })
   
