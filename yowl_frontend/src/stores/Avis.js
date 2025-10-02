@@ -1,0 +1,87 @@
+import api from '../api/utils.js'
+import {defineStore} from "pinia";
+
+export const useAvisStore = defineStore("avis", {
+    state: () => ({
+        avisList: [],
+        loading: false,
+        error: null,
+        selectedAvis: null,
+    }),
+
+    actions: {
+
+        async fetchAvis() {
+            this.loading = true;
+            try {
+                const res = await api.get("/avis");
+                this.avisList = res.data;
+                console.log(this.avisList)
+            } catch (err) {
+                this.error = err.response?.data?.message || err.message;
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        async createAvis(payload) {
+            this.loading = true;
+            try {
+                const res = await api.post("/avis", payload);
+                await this.fetchAvis();
+                return res.data;
+            } catch (err) {
+                this.error = err.response?.data?.message || err.message;
+                throw err;
+            } finally {
+                this.loading = false;
+            }
+        },
+
+        async updateAvis(id, payload) {
+            this.loading = true
+            this.error = null
+            try {
+                const res = await api.put(`/avis/${id}`, payload);
+                await this.fetchAvis()
+                return res.data
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async deleteAvis(id) {
+            this.loading = true
+            this.error = null
+            try {
+                await api.delete(`/avis/${id}`)
+
+                await this.fetchAvis()
+
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async fetchSingleAvis(id) {
+            this.loading = true
+            this.error = null
+            try {
+                const response = await api.get(`/avis/${id}`)
+                this.selectedAvis = response.data
+                console.log(this.selectedAvis)
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+        },
+    }
+})
