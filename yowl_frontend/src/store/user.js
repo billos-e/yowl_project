@@ -52,6 +52,37 @@ export const useUsersStore = defineStore('board', {
             }
         },
 
+        async updatePassword(id, passwords) {
+            try {
+
+                const resp = await api.put(`${route}/${id}/password`, passwords);
+    
+                console.log(resp.data.message);
+                
+                this.currentUser = resp.data.user;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+
+                console.log(errorMessage);
+            }
+        },
+
+        async deleteUser(id) {
+            try {
+
+                const resp = await api.delete(`${route}/${id}`);
+                console.log(resp.data.message);
+                
+                removeToken();
+                localStorage.removeItem("user");
+                this.currentUser = null;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+
+                console.log(errorMessage);
+            }
+        }
+
     },
 })
   
