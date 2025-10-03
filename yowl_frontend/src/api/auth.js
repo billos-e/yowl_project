@@ -20,7 +20,7 @@ export default {
         try {
             const res =  await api.post("/login", data)
             // console.log(res.data)
-            localStorage.setItem("user", JSON.stringify( res.data ) );
+            localStorage.setItem("user", JSON.stringify( res.data.user ) );
             return res.data
         } catch (e) {
             this.error = e.response?.data?.message || e.message;
