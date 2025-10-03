@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import api, { removeToken, setToken } from '../api/utils';
 import auth from '../api/auth';
-// import { register, login, logout } from "@/api/auth"
+
 const route = '/user';
 
 export const useUsersStore = defineStore('board', {
@@ -86,13 +86,38 @@ export const useUsersStore = defineStore('board', {
                 const resp = await api.delete(`${route}/${id}`);
                 console.log(resp.data.message);
                 
-                removeToken();
-                localStorage.removeItem("user");
-                this.currentUser = null;
+                if(this.currentUser.id == id) {
+
+                    removeToken();
+                    localStorage.removeItem("user");
+                    this.currentUser = null;
+                }
             } catch (error) {
                 const errorMessage = error.response?.data?.message || error.message;
 
                 console.log(errorMessage);
+            }
+        },
+
+        // admin only
+
+        async makeAdmin(id, isAdmin ) {
+
+            if (this.currentUser.id == id) {
+                console.log('User is not allowed to change itself role');
+                return false;
+            }
+            try {
+
+                const resp = await api.put(`${route}/${id}/toggle_role`, { "is_admin" : isAdmin });
+                console.log(resp.data.message);
+                
+                return true;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+
+                console.log(errorMessage);
+                return false;
             }
         }
 
