@@ -28,4 +28,9 @@ export const setToken = (token) => {
     api.defaults.headers.Authorization = `Bearer ${token}`;
 };
 
+export const removeToken = () => {
+    localStorage.removeItem("token");
+    api.defaults.headers.Authorization = 'Bearer ';
+}
+
 export default api;
