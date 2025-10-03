@@ -34,5 +34,9 @@ class Avis extends Model
         return $this->hasMany(Avis::class, 'parent_id');
     }
 
+    public function votes() : HasMany
 
+    {
+        return $this->hasMany(Vote::class);
+    }
 }

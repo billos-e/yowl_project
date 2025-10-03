@@ -5,6 +5,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AvisController;
+use App\Http\Controllers\VoteController;
+use App\Http\Controllers\FollowController;
 
 
 
@@ -12,6 +14,8 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 Route::get('/avis', [AvisController::class, 'index']);
 Route::get('/avis/{avis}', [AvisController::class, 'show']);
+Route::get('/avis/{avis}/vote', [VoteController::class, 'getVotes']);
+
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
@@ -21,7 +25,15 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/avis', [AvisController::class, 'store']);
     Route::put('/avis/{avis}', [AvisController::class, 'update']);
     Route::delete('/avis/{avis}', [AvisController::class, 'destroy']);
+    Route::post('/avis/{avis}/vote', [VoteController::class, 'store']);
+    Route::get('/user/{user}', [AvisController::class, 'getAvisByUser']);
+    Route::get('/userVote/{user}', [VoteController::class, 'getVoteByUser']);
 
+    Route::post('/users/{id}/follow', [FollowController::class, 'follow']);
+    Route::delete('/users/{id}/unfollow', [FollowController::class, 'unfollow']);
+
+    Route::get('/users/{id}/followers', [FollowController::class, 'followers']);
+    Route::get('/users/{id}/followings', [FollowController::class, 'followings']);
 
 });
 
