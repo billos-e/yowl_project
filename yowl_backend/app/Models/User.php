@@ -48,4 +48,9 @@ class User extends Authenticatable
             'birthday' => 'date',
         ];
     }
+
+    public function posts()
+    {
+        return $this->hasMany(Avis::class);
+    }
 }
