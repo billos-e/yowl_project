@@ -16,15 +16,18 @@ export default {
     },
 
     async login (data) {
-        console.log(data)
+        // console.log(data)
         try {
-            const res=  await api.post("/login", data)
-            console.log(res.data)
+            const res =  await api.post("/login", data)
+            // console.log(res.data)
             localStorage.setItem("user", JSON.stringify( res.data ) );
             return res.data
         } catch (e) {
             this.error = e.response?.data?.message || e.message;
-            throw e;
+            console.log(this.error);
+            
+            return null;
+            // throw e;
         }
     },
 
