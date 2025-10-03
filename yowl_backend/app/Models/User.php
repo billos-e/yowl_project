@@ -4,6 +4,7 @@ namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
@@ -49,8 +50,15 @@ class User extends Authenticatable
         ];
     }
 
-    public function posts()
+    public function avis () : HasMany
+
     {
         return $this->hasMany(Avis::class);
+    }
+
+    public function avisVotes () : HasMany
+
+    {
+        return $this->hasMany(Vote::class);
     }
 }

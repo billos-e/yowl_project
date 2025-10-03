@@ -1,10 +1,11 @@
 import axios from "axios";
 import config from "./config.js";
 
-const  base_url  = config.apiBaseURL ;
+const  baseUrl  = config.apiBaseURL ;
 
 function getToken() {
     const user = JSON.parse(localStorage.getItem("user"));
+    console.log(baseUrl);
     if (user) {
         return user.token;
     }
@@ -12,7 +13,7 @@ function getToken() {
 }
 
 const api = axios.create({
-    baseURL: base_url,
+    baseURL: baseUrl,
     headers: {
         "Content-Type": "application/json",
         Authorization: getToken()
