@@ -17,6 +17,19 @@ export const useUsersStore = defineStore('board', {
             console.log('All users fetched');
         },
 
+        // auth methods
+
+        async doRegister(data) {
+            const response = await auth.register(data);
+
+            if (response) {
+                console.log(response.message);
+                
+                return true;
+            }
+            return false;
+        },
+
         async doLogin(data) {
             const response = await auth.login(data);
 
