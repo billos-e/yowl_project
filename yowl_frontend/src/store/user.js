@@ -25,7 +25,14 @@ export const useUsersStore = defineStore('board', {
 
                 console.log(response.message);
             }
-        }
+        },
+        
+        async doLogout() {
+            await auth.logout();
+
+            this.currentUser = null;            
+        },
+
     },
 })
   
