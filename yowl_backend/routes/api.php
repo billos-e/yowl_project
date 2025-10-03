@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AvisController;
 use App\Http\Controllers\VoteController;
+use App\Http\Controllers\FollowController;
 
 
 
@@ -28,7 +29,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user/{user}', [AvisController::class, 'getAvisByUser']);
     Route::get('/userVote/{user}', [VoteController::class, 'getVoteByUser']);
 
+    Route::post('/users/{id}/follow', [FollowController::class, 'follow']);
+    Route::delete('/users/{id}/unfollow', [FollowController::class, 'unfollow']);
 
+    Route::get('/users/{id}/followers', [FollowController::class, 'followers']);
+    Route::get('/users/{id}/followings', [FollowController::class, 'followings']);
 
 });
 

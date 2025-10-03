@@ -17,6 +17,8 @@ return new class extends Migration
             $table->foreignId('avis_id')->constrained()->onDelete('cascade');
             $table->enum('vote', ['like', 'dislike']);
             $table->timestamps();
+
+            $table->unique(['user_id', 'avis_id']); // éviter les doublons
         });
     }
 
