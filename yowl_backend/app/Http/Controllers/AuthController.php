@@ -48,7 +48,10 @@ class AuthController extends Controller
         ]);
     }
 
-    public function logout() {
-        Auth::logout();
+    public function logout(Request $request) {
+        $request->user()->currentAcessToken()->delete();
+        return response()->json([
+            'message' => 'Déconnexion réussie'
+        ]);
     }
 }
