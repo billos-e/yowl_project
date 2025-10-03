@@ -1,7 +1,8 @@
 import { defineStore } from 'pinia'
-import api, { setToken } from '../api/utils';
+import api, { removeToken, setToken } from '../api/utils';
 import auth from '../api/auth';
 // import { register, login, logout } from "@/api/auth"
+const route = '/user';
 
 export const useUsersStore = defineStore('board', {
     state: () => ({
@@ -10,7 +11,7 @@ export const useUsersStore = defineStore('board', {
     }),
     actions: {
         async fetchAllUsers() {
-            const users = await api.get('/user')
+            const users = await api.get(route)
             
             this.users = users.data;
             console.log('All users fetched');
@@ -30,7 +31,25 @@ export const useUsersStore = defineStore('board', {
         async doLogout() {
             await auth.logout();
 
+            removeToken();
             this.currentUser = null;            
+        },
+
+        // method user 
+
+        async changeInfos(id, data) {
+            try {
+
+                const resp = await api.put(`${route}/${id}`, data);
+    
+                console.log(resp.data.message);
+                
+                this.currentUser = resp.data.user;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+
+                console.log(errorMessage);
+            }
         },
 
     },
