@@ -34,13 +34,16 @@ export default {
     async logout () {
         console.log()
         try {
-           await api.post("/logout")
+            const res = await api.post("/logout")
 
+            console.log(res.data?.message);
+            
             localStorage.removeItem("user");
 
         } catch (e) {
             this.error = e.response?.data?.message || e.message;
-            throw e;
+            // throw e;
+            console.log(this.error);
         }
     },
 
