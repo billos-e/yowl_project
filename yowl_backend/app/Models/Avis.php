@@ -31,7 +31,7 @@ class Avis extends Model
 
     public function replies() : HasMany
     {
-        return $this->hasMany(Avis::class, 'parent_id');
+        return $this->hasMany(Avis::class, 'parent_id')->with('user', 'replies');
     }
 
     public function votes() : HasMany
