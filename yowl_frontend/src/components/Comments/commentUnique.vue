@@ -68,18 +68,19 @@ const saveEdit = async () => {
   });
   if (updated) {
     props.comment.content =editedContent.value
-    emit("comment_updated", updated)
+    emit("comment_updated")
     editMode.value = false;
   }
 }
 
 // supprimer commentaire
 const deleteComment = async () => {
-  const deleted = await store.deleteAvis(props.comment.id);
-  if (deleted) {
-    emit("comment_deleted", props.comment.id)
-  }
+   await store.deleteAvis(props.comment.id);
+    emit("comment_deleted")
+    alert("Deleted");
+
 }
+
 
 </script>
 

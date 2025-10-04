@@ -47,6 +47,11 @@ const handleCreateComment = async () => {
 
 }
 
+const handleDeleteComment = async () => {
+  avisUnique.value = await store.fetchSingleAvis(props.id)
+
+}
+
 const toggleDislike = async  () => {
 
   const reset= await store.createVote(props.id,
@@ -164,6 +169,7 @@ const deleteAvis = async () => {
         :key="reply.id"
         :comment="reply"
         @comment_created="handleCreateComment"
+        @comment_deleted="handleDeleteComment"
     />
   </div>
 
