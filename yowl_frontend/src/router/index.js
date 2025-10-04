@@ -3,6 +3,8 @@ import HomeView from '../views/HomeView.vue';
 import AddAvisView from '../views/AddAvisView.vue';
 import AllAvisView from '../views/AllAvisView.vue';
 import AvisUniqueView from '../views/AvisUniqueView.vue';
+import RegisterView from '../views/RegisterView.vue';
+import LoginView from '../views/LoginView.vue';
 
 const routes = [
     {
@@ -27,6 +29,18 @@ const routes = [
         path: '/avis/:id',
         name: 'AvisUnique',
         component: AvisUniqueView , props:true
+    },
+
+    {
+        path: '/register',
+        name: 'Register',
+        component: RegisterView,
+    },
+
+    {
+        path: '/login',
+        name: 'Login',
+        component: LoginView,
     },
 ];
 
