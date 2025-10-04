@@ -17,10 +17,6 @@ if (!store.currentUser) router.push({ name: 'Login' }); // user isn't auth
 
 let user = reactive({});
 
-const logout = () => {
-    store.doLogout()
-}
-
 const addAvis = () => {
     router.push({ name: 'AddAvis' });
 }
@@ -54,7 +50,6 @@ watch(
       </div>
 
       <div>
-        <div></div>
         <div>
           <p>{{ user.username }}</p>
         </div>
@@ -69,7 +64,9 @@ watch(
 
       <!-- Mon profil -->
       <div>
-        <h3>Mon profil</h3>
+        <router-link :to="{name : 'EditUser'}">
+          <h3>Mon profil</h3>
+        </router-link>
       </div>
 
       <div>
@@ -79,7 +76,7 @@ watch(
 
       <div>
         <p>Deconnectez-vous ici</p>
-        <button @click="logout">
+        <button @click="store.doLogout">
           Deconnexion
         </button>
       </div>
