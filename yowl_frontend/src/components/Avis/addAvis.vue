@@ -26,7 +26,6 @@ const addAvis = async () => {
   })
 
 
-
 }
 
 </script>

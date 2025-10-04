@@ -2,6 +2,7 @@
  import { ref } from 'vue'
  import {onMounted} from "vue";
  import { useAvisStore } from "../../stores/Avis.js"
+ import editAvis from "./editAvis.vue"
 
 const props = defineProps({
   avis: {
@@ -88,6 +89,17 @@ const props = defineProps({
     Dislike
   </button>
 
+  <button>
+    Modifier
+  </button>
+
+  <button>
+    Supprimer
+  </button>
+
+  <editAvis
+      :formData="props.avis"
+  />
 </template>
 
 <style scoped lang="scss">
