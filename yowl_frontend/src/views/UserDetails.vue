@@ -2,6 +2,9 @@
 import { useRoute } from 'vue-router';
 import { useUsersStore } from '../stores/User';
 import { onMounted, reactive, ref } from 'vue';
+import avisListforUser from '../components/Avis/avisListforUser.vue'
+import followOrUnfollow from '../components/Follow/followOrUnfollow.vue'
+
 
 
 const store = useUsersStore();
@@ -34,16 +37,22 @@ onMounted(async () => {
         <h3>{{ username }}</h3>
         <p>{{ email }}</p>
       </div>
-      <button> Follow </button> <!-- A editer -->
+
+    <!-- Le composant pour suivre ou se desabonner est ici-->
+    <followOrUnfollow
+        :profileId="id"
+      />
 
       <!-- Section Post de l'User -->
       <section>
         <h2>Posts</h2>
 
         <!-- Le composant de liste des posts sera inséré ici -->
-        <div>
-          <!-- Grille liste de posts -->
-        </div>
+
+          <avisListforUser
+              :id="id"
+          />
+
       </section>
   </div>    
 </template>
