@@ -5,6 +5,7 @@ import { useUsersStore } from '../../stores/User';
 
 const store = useUsersStore();
 const users = ref([]);
+const emit = defineEmits(['close'])
 
 const deleteUser = (id) => {
     store.deleteUser(id)
@@ -32,6 +33,7 @@ watch(
 
 <template>
     <div>
+        <button @click="$emit('close')"> Close</button>
         <ul>
           <li v-for="user in users" :key="user.id">
             <span>{{ user.username }}</span>

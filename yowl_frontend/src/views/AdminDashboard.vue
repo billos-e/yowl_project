@@ -15,10 +15,13 @@ if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' });
 let admin = reactive({});
 
 const showList = () => {
-    console.log(show.value);
     
-    show.value = 'userList'
-    console.log(show.value);
+    show.value = 'userList';
+
+}
+
+const hideList= () => {
+    show.value = null;
 
 }
 
@@ -29,6 +32,8 @@ watch(
   },
   { immediate: true },
 )
+
+store.fetchAllUsers();
 </script>
 
 <template>
@@ -80,7 +85,7 @@ watch(
     <!-- Contenu principal -->
     <main>
         <!-- Liste des Avis -->
-        <UsersList v-if="show == 'userList' " />
+        <UsersList v-if="show=='userList'" @close="hideList"/>
     </main>
   </div>
 </template>
