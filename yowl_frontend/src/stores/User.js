@@ -122,5 +122,6 @@ export const useUsersStore = defineStore('board', {
         }
 
     },
+    persist: true,
 })
   
