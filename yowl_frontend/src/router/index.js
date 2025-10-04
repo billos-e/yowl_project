@@ -5,6 +5,9 @@ import AllAvisView from '../views/AllAvisView.vue';
 import AvisUniqueView from '../views/AvisUniqueView.vue';
 import RegisterView from '../views/RegisterView.vue';
 import LoginView from '../views/LoginView.vue';
+import AdminDashboard from '../views/AdminDashboard.vue';
+import UserAvis from '../views/UserAvis.vue';
+import EditInfos from '../views/EditInfos.vue';
 
 const routes = [
     {
@@ -41,6 +44,24 @@ const routes = [
         path: '/login',
         name: 'Login',
         component: LoginView,
+    },
+
+    {
+        path: '/user/:id',
+        name: 'AvisUser',
+        component: UserAvis,
+    },
+
+    {
+        path: '/user/:id/edit',
+        name: 'EditUser',
+        component: EditInfos,
+    },
+
+    {
+        path: '/admin',
+        name: 'Admin',
+        component: AdminDashboard,
     },
 ];
 

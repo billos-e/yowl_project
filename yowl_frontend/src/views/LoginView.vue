@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { useUsersStore } from '../store/user.js'
+import { useUsersStore } from '../stores/User.js'
 
 const store = useUsersStore()
 
