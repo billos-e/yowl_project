@@ -76,6 +76,7 @@ export const useAvisStore = defineStore("avis", {
                 const response = await api.get(`/avis/${id}`)
                 this.selectedAvis = response.data
                 console.log(this.selectedAvis)
+                return response.data
             } catch (e) {
                 this.error = e.response?.data?.message || e.message;
                 throw e;
@@ -83,5 +84,34 @@ export const useAvisStore = defineStore("avis", {
                 this.loading = false
             }
         },
+
+        async createVote(id, payload) {
+            this.loading = true
+            this.error = null
+            try {
+                const response = await api.post(`/avis/${id}/vote`, payload  )
+                return response.data
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async getVotesByAvis(id) {
+            this.loading = true
+            this.error = null
+            try {
+                const response = await api.get(`/avis/${id}/vote`)
+                return response.data
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+
+        }
     }
 })

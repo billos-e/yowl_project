@@ -29,7 +29,7 @@ const data = {
             // await store.fetchAvis()
           // await store.updateAvis(1, data)
             // await store.deleteAvis(1)
-            await store.fetchSingleAvis(2)
+           //  await store.fetchSingleAvis(2)
 
 
  }

@@ -14,7 +14,10 @@ class AvisController extends Controller
      */
     public function index()
     {
-        return Avis::with('user', 'replies.user')
+
+
+
+        return Avis::with('user', 'replies' )
             ->whereNull('parent_id')
             ->latest()
             ->get();
@@ -75,7 +78,7 @@ class AvisController extends Controller
      */
     public function show(Avis $avis)
     {
-        return response()->json($avis, 201);
+        return response()->json($avis->load('user', 'replies'), 201);
 
     }
 
