@@ -41,6 +41,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('/user')->controller(UserController::class)->name('user.')->group(function() {
 
     Route::get('/', 'index')->name('fetch');
+    Route::get('/{id}/info', 'show')->name('info');
     Route::post('/', 'store')->name('create');
 
     Route::middleware('auth:sanctum')->group(function () {

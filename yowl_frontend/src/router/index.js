@@ -8,6 +8,7 @@ import LoginView from '../views/LoginView.vue';
 import AdminDashboard from '../views/AdminDashboard.vue';
 import UserAvis from '../views/UserAvis.vue';
 import EditInfos from '../views/EditInfos.vue';
+import UserDetails from '../views/UserDetails.vue';
 
 const routes = [
     {
@@ -56,6 +57,12 @@ const routes = [
         path: '/user/edit',
         name: 'EditUser',
         component: EditInfos,
+    },
+
+    {
+        path: '/user/:id',
+        name: 'ShowUser',
+        component: UserDetails,
     },
 
     {
