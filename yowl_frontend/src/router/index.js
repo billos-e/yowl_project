@@ -47,13 +47,13 @@ const routes = [
     },
 
     {
-        path: '/user/:id',
+        path: '/user',
         name: 'AvisUser',
         component: UserAvis,
     },
 
     {
-        path: '/user/:id/edit',
+        path: '/user/edit',
         name: 'EditUser',
         component: EditInfos,
     },
