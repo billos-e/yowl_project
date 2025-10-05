@@ -290,6 +290,8 @@ const deleteAvis = async () => {
         </div>
       </div>
 
+    </main>
+    </div>
 
 </template>
 

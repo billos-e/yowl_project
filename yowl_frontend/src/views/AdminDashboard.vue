@@ -9,13 +9,13 @@ const store = useUsersStore();
 const router = useRouter();
 const show = ref(null);
 
-if (!store.currentUser) router.push({ name: 'Login' }); 
-if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' }); 
+// if (!store.currentUser) router.push({ name: 'Login' });
+//if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' });
 
 let admin = reactive({});
 
 const showList = () => {
-    
+
     show.value = 'userList';
 
 }
