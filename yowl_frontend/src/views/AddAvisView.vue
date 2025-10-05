@@ -9,6 +9,7 @@ const store = useAvisStore()
 
 <template>
   <addAvis  />
+
 </template>
 
 <style scoped lang="scss">
