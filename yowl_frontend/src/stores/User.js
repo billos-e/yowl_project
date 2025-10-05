@@ -17,6 +17,21 @@ export const useUsersStore = defineStore('board', {
             console.log('All users fetched');
         },
 
+        async getUserById(userId) {
+            
+            try {
+                const response = await api.get(`${route}/${userId}/info`);
+    
+                console.log(`User ${userId} infos fetched succesfully`);
+                
+                return response.data;
+            } catch (error) {
+                const errorMessage = error.response?.data?.message || error.message;
+
+                console.log(errorMessage);
+            }
+        },
+
         // auth methods
 
         async doRegister(data) {
@@ -122,5 +137,6 @@ export const useUsersStore = defineStore('board', {
         }
 
     },
+    persist: true,
 })
   

@@ -31,6 +31,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::post('/users/{id}/follow', [FollowController::class, 'follow']);
     Route::delete('/users/{id}/unfollow', [FollowController::class, 'unfollow']);
+    Route::get('/is-following/{id}', [FollowController::class, 'isFollowing']);
+
 
     Route::get('/users/{id}/followers', [FollowController::class, 'followers']);
     Route::get('/users/{id}/followings', [FollowController::class, 'followings']);
@@ -41,6 +43,7 @@ Route::middleware('auth:sanctum')->group(function () {
 Route::prefix('/user')->controller(UserController::class)->name('user.')->group(function() {
 
     Route::get('/', 'index')->name('fetch');
+    Route::get('/{id}/info', 'show')->name('info');
     Route::post('/', 'store')->name('create');
 
     Route::middleware('auth:sanctum')->group(function () {

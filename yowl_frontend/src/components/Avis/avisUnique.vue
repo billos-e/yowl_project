@@ -14,6 +14,7 @@ const props = defineProps({
 const store = useAvisStore();
 const avisUnique = ref({})
 const likeCount = ref(0);
+
 const dislikeCount = ref(0);
 const afficheLogin = ref(false);
 const afficheCountComment = ref(false)
@@ -35,8 +36,20 @@ onMounted(async () => {
 const handleCreateComment = async () => {
   openform.value = false;
   avisUnique.value = await store.fetchSingleAvis(props.id)
+
 }
 
+const handleDeleteComment = async () => {
+  avisUnique.value = await store.fetchSingleAvis(props.id)
+
+}
+
+const toggleDislike = async  () => {
+
+  const reset= await store.createVote(props.id,
+      {
+        'vote': 'dislike',
+      })
 const toggleDislike = async () => {
   const reset = await store.createVote(props.id, {
     'vote': 'dislike',
@@ -51,6 +64,7 @@ const toggleliKe = async () => {
   })
   likeCount.value = reset.like
   dislikeCount.value = reset.dislike
+
 };
 
 const startEdit = () => {
@@ -80,7 +94,7 @@ const deleteAvis = async () => {
       alert("Avis supprimé !");
     }
   }
-};
+}};
 </script>
 
 <template>
@@ -231,13 +245,22 @@ const deleteAvis = async () => {
         </div>
       </article>
 
-      <div v-if="openform" class="mb-4">
-        <addComment
-            :id="avisUnique.id"
-            @comment_created="handleCreateComment"
-        />
-      </div>
+  <button @click="openform = true">Ajouter un commentaire </button>
 
+  <addComment v-if="openform"
+              :id="avisUnique.id"
+              @comment_created="handleCreateComment"
+  />
+
+  <div v-if="avisUnique.replies && avisUnique.replies.length" >
+    <commentUnique
+        v-for="reply in avisUnique.replies"
+        :key="reply.id"
+        :comment="reply"
+        @comment_created="handleCreateComment"
+        @comment_deleted="handleDeleteComment"
+    />
+  </div>
       <div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-6">
         <h2 class="text-lg font-bold text-gray-900 mb-4">
           Commentaires ({{ avisUnique.replies?.length || 0 }})
@@ -267,24 +290,9 @@ const deleteAvis = async () => {
         </div>
       </div>
 
-    </main>
-  </div>
+
 </template>
 
-<style scoped>
+<style scoped lang="scss">
 
-article {
-  animation: fadeIn 0.3s ease-in;
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 </style>

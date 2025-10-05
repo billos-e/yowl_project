@@ -1,4 +1,8 @@
 <script setup>
+ import { ref } from 'vue'
+ import {onMounted} from "vue";
+ import { useAvisStore } from "../../stores/Avis.js"
+ import editAvis from "./editAvis.vue"
 import { ref } from 'vue'
 
 import {onMounted} from "vue";
@@ -191,6 +195,17 @@ const handleDelete = () => {
           👎 Dislike
         </button>
 
+  <button>
+    Modifier
+  </button>
+
+  <button>
+    Supprimer
+  </button>
+
+  <editAvis
+      :formData="props.avis"
+  />
       </div>
     </div>
   </div>

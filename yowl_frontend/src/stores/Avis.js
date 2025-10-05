@@ -112,6 +112,21 @@ export const useAvisStore = defineStore("avis", {
                 this.loading = false
             }
 
+        },
+
+        async getAvisByUser(id) {
+            this.loading = true
+            this.error = null
+            try {
+                const response = await api.get(`/user/${id}`)
+                return response.data
+            } catch (e) {
+                this.error = e.response?.data?.message || e.message;
+                throw e;
+            } finally {
+                this.loading = false
+            }
+
         }
     }
 })

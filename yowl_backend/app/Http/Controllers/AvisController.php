@@ -27,7 +27,7 @@ class AvisController extends Controller
     {
 
         return response()->json($user->avis()
-            ->with( 'replies.user')
+            ->with( 'user', 'replies.user')
             ->whereNull('parent_id')
             ->latest()
             ->get(), 201);
