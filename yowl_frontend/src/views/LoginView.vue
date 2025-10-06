@@ -14,14 +14,14 @@ const login = async () => {
     alert('Veuillez remplir tous les champs')
     return
   }
-
+ alert('test')
   await store.doLogin({
     email: email.value,
     password: password.value
   })
 
-  // console.log(store.currentUser);
-  store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AvisUser' });
+  console.log(store.currentUser);
+   store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AvisUser' });
 }
 </script>
 
@@ -56,7 +56,7 @@ const login = async () => {
       <div class="w-full max-w-md">
         <h2 class="text-3xl sm:text-4xl font-bold text-purple-600 mb-8 lg:mb-12 text-center">Bienvenue sur YOWL !</h2>
 
-        <form class="space-y-4 lg:space-y-6">
+        <form @submit.prevent="login" class="space-y-4 lg:space-y-6">
 
 
           <div>
@@ -88,7 +88,7 @@ const login = async () => {
 
 
           <button
-              @click="login"
+              type="submit"
               class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 lg:py-3 rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 text-sm lg:text-base"
           >
             Connexion

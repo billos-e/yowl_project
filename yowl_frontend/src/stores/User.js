@@ -46,6 +46,7 @@ export const useUsersStore = defineStore('board', {
         },
 
         async doLogin(data) {
+            alert("je suis dans le store")
             const response = await auth.login(data);
 
             if (response) {

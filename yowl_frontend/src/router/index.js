@@ -9,6 +9,7 @@ import AdminDashboard from '../views/AdminDashboard.vue';
 import UserAvis from '../views/UserAvis.vue';
 import EditInfos from '../views/EditInfos.vue';
 import UserDetails from '../views/UserDetails.vue';
+import AlluserView from '../views/AlluserView.vue';
 
 const routes = [
     {
@@ -69,6 +70,12 @@ const routes = [
         path: '/admin',
         name: 'Admin',
         component: AdminDashboard,
+    },
+
+    {
+        path: '/allUser',
+        name: 'AllUser',
+        component: AlluserView,
     },
 ];
 

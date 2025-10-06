@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
+import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
 
@@ -12,6 +13,7 @@ const props = defineProps({
 })
 
 const store = useAvisStore();
+const userstore = useUsersStore();
 const avisUnique = ref({})
 const likeCount = ref(0);
 const dislikeCount = ref(0);
@@ -41,20 +43,14 @@ const toggleDislike = async () => {
   const reset = await store.createVote(props.id, {
     'vote': 'dislike',
   })
+  likeCount.value = reset.like
+  dislikeCount.value = reset.dislike
+}
 const handleDeleteComment = async () => {
   avisUnique.value = await store.fetchSingleAvis(props.id)
 
 }
 
-const toggleDislike = async  () => {
-
-  const reset= await store.createVote(props.id,
-      {
-        'vote': 'dislike',
-      })
-  dislikeCount.value = reset.dislike
-  likeCount.value = reset.like
-};
 
 const toggleliKe = async () => {
   const reset = await store.createVote(props.id, {
@@ -91,7 +87,7 @@ const deleteAvis = async () => {
       alert("Avis supprimé !");
     }
   }
-};}
+};
 </script>
 
 <template>
@@ -138,7 +134,7 @@ const deleteAvis = async () => {
                   </button>
 
                   <div v-if="showMenu" class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-1 z-10">
-                    <button
+                    <button v-if="userstore.currentUser.id ===avisUnique.user.id"
                         @click="startEdit"
                         class="w-full px-4 py-2.5 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-3"
                     >
@@ -148,7 +144,7 @@ const deleteAvis = async () => {
                       <span>Modifier</span>
                     </button>
                     <button
-                        @click="deleteAvis"
+                        @click="deleteAvis" v-if="userstore.currentUser.id ===avisUnique.user.id"
                         class="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-3"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

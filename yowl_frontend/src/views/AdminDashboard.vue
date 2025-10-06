@@ -85,7 +85,7 @@ store.fetchAllUsers();
     <!-- Contenu principal -->
     <main>
         <!-- Liste des Avis -->
-        <UsersList v-if="show=='userList'" @close="hideList"/>
+        <UsersList v-if="show==='userList'" @close="hideList"/>
     </main>
   </div>
 </template>
