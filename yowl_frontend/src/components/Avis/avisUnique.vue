@@ -91,7 +91,7 @@ const deleteAvis = async () => {
       alert("Avis supprimé !");
     }
   }
-};
+};}
 </script>
 
 <template>
