@@ -37,10 +37,10 @@ watch(
         <ul>
           <li v-for="user in users" :key="user.id">
             <span>{{ user.username }}</span>
-            <span v-if="user.is_admin==1">admin</span>
+            <span v-if="user.is_admin===1">admin</span>
             <button @click="deleteUser(user.id)">Supprimer</button>
-            <button v-if="user.is_admin==0" @click="toAdmin(user.id)">Definir comme Admin</button>
-            <button v-if="user.is_admin==1" @click="toAdmin(user.id, 0)">Retirer des admin</button>
+            <button v-if="user.is_admin===0" @click="toAdmin(user.id)">Definir comme Admin</button>
+            <button v-if="user.is_admin===1" @click="toAdmin(user.id, 0)">Retirer des admin</button>
           </li>
         </ul>
     </div>

@@ -1,6 +1,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
+import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
 
@@ -12,9 +13,9 @@ const props = defineProps({
 })
 
 const store = useAvisStore();
+const userstore = useUsersStore();
 const avisUnique = ref({})
 const likeCount = ref(0);
-
 const dislikeCount = ref(0);
 const afficheLogin = ref(false);
 const afficheCountComment = ref(false)
@@ -36,27 +37,20 @@ onMounted(async () => {
 const handleCreateComment = async () => {
   openform.value = false;
   avisUnique.value = await store.fetchSingleAvis(props.id)
-
 }
 
+const toggleDislike = async () => {
+  const reset = await store.createVote(props.id, {
+    'vote': 'dislike',
+  })
+  likeCount.value = reset.like
+  dislikeCount.value = reset.dislike
+}
 const handleDeleteComment = async () => {
   avisUnique.value = await store.fetchSingleAvis(props.id)
 
 }
 
-const toggleDislike = async  () => {
-
-  const reset= await store.createVote(props.id,
-      {
-        'vote': 'dislike',
-      })
-const toggleDislike = async () => {
-  const reset = await store.createVote(props.id, {
-    'vote': 'dislike',
-  })
-  dislikeCount.value = reset.dislike
-  likeCount.value = reset.like
-};
 
 const toggleliKe = async () => {
   const reset = await store.createVote(props.id, {
@@ -64,7 +58,6 @@ const toggleliKe = async () => {
   })
   likeCount.value = reset.like
   dislikeCount.value = reset.dislike
-
 };
 
 const startEdit = () => {
@@ -94,7 +87,7 @@ const deleteAvis = async () => {
       alert("Avis supprimé !");
     }
   }
-}};
+};
 </script>
 
 <template>
@@ -141,7 +134,7 @@ const deleteAvis = async () => {
                   </button>
 
                   <div v-if="showMenu" class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-1 z-10">
-                    <button
+                    <button v-if="userstore.currentUser.id ===avisUnique.user.id"
                         @click="startEdit"
                         class="w-full px-4 py-2.5 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-3"
                     >
@@ -151,7 +144,7 @@ const deleteAvis = async () => {
                       <span>Modifier</span>
                     </button>
                     <button
-                        @click="deleteAvis"
+                        @click="deleteAvis" v-if="userstore.currentUser.id ===avisUnique.user.id"
                         class="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-3"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -245,22 +238,13 @@ const deleteAvis = async () => {
         </div>
       </article>
 
-  <button @click="openform = true">Ajouter un commentaire </button>
+      <div v-if="openform" class="mb-4">
+        <addComment
+            :id="avisUnique.id"
+            @comment_created="handleCreateComment"
+        />
+      </div>
 
-  <addComment v-if="openform"
-              :id="avisUnique.id"
-              @comment_created="handleCreateComment"
-  />
-
-  <div v-if="avisUnique.replies && avisUnique.replies.length" >
-    <commentUnique
-        v-for="reply in avisUnique.replies"
-        :key="reply.id"
-        :comment="reply"
-        @comment_created="handleCreateComment"
-        @comment_deleted="handleDeleteComment"
-    />
-  </div>
       <div class="bg-white border border-gray-200 rounded-xl p-4 sm:p-6">
         <h2 class="text-lg font-bold text-gray-900 mb-4">
           Commentaires ({{ avisUnique.replies?.length || 0 }})
@@ -273,6 +257,7 @@ const deleteAvis = async () => {
               :comment="reply"
               :depth="0"
               @comment_created="handleCreateComment"
+              @comment_deleted="handleDeleteComment"
           />
         </div>
 
@@ -291,10 +276,23 @@ const deleteAvis = async () => {
       </div>
 
     </main>
-    </div>
-
+  </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 
+article {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 </style>

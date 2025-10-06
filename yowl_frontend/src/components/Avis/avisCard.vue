@@ -1,10 +1,10 @@
 <script setup>
+
+ import { ref } from 'vue'
+ import {onMounted} from "vue";
+ import { useAvisStore } from "../../stores/Avis.js"
  import editAvis from "./editAvis.vue"
-import { ref } from 'vue'
-
-import {onMounted} from "vue";
-
-import { useAvisStore } from "../../stores/Avis.js"
+ import { useUsersStore } from "../../stores/User.js"
 
 const props = defineProps({
 
@@ -21,6 +21,8 @@ const props = defineProps({
 const emit = defineEmits(['edit', 'delete'])
 
 const store = useAvisStore();
+
+ const userstore = useUsersStore();
 
 const likeCount = ref(0);
 
@@ -88,7 +90,7 @@ const handleDelete = () => {
 
     <div class="absolute top-4 right-4 flex items-center gap-2">
 
-      <button
+      <button v-if="userstore.currentUser.id ===avis.user.id"
           @click="handleEdit"
           class="w-8 h-8 bg-blue-50 hover:bg-blue-100 text-blue-600 rounded-lg flex items-center justify-center transition"
           title="Modifier"
@@ -99,7 +101,7 @@ const handleDelete = () => {
       </button>
 
       <button
-          @click="handleDelete"
+          @click="handleDelete" v-if="userstore.currentUser.id ===avis.user.id"
           class="w-8 h-8 bg-red-50 hover:bg-red-100 text-red-600 rounded-lg flex items-center justify-center transition"
           title="Supprimer"
       >
@@ -192,20 +194,10 @@ const handleDelete = () => {
           👎 Dislike
         </button>
 
-  <button>
-    Modifier
-  </button>
-
-  <button>
-    Supprimer
-  </button>
-
-  <editAvis
-      :formData="props.avis"
-  />
       </div>
     </div>
   </div>
+
 </template>
 
 <style scoped lang="scss">
