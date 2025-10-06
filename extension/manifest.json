@@ -1,0 +1,13 @@
+{
+    "manifest_version": 3,
+    "name": "Yowl extention",
+    "version": "0.1",
+    "description": "Vous permet de commenter n'importe quel contenu du web en le partageant avec votre communauté Yowl",
+    "permissions": [
+        "scripting",
+        "activeTab"
+    ],
+    "action": {
+        "default_popup": "login.html"
+    }
+}
