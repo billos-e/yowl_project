@@ -114,7 +114,7 @@ const register = async () => {
 
         <h2 class="text-3xl sm:text-4xl font-bold text-purple-600 mb-8 lg:mb-12 text-center">Bienvenue sur YOWL !</h2>
 
-        <form class="space-y-4 lg:space-y-6">
+        <form @submit.prevent="register" class="space-y-4 lg:space-y-6">
 
           <div>
 
@@ -185,7 +185,7 @@ const register = async () => {
           </div>
 
           <button
-              @click="register"
+              type="submit"
               class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2.5 lg:py-3 rounded-lg transition duration-200 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2 text-sm lg:text-base"
           >
             Inscription
