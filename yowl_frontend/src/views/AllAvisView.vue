@@ -2,8 +2,7 @@
 import { reactive } from 'vue'
 import {onMounted} from "vue";
 import {useAvisStore} from "../stores/Avis.js";
-import avisCard from "../components/Avis/avisCard.vue"
-
+import avisCard from "../components/Avis/avisCard.vue";
 const store = useAvisStore();
 const allAvis = reactive([])
 

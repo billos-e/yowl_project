@@ -44,6 +44,23 @@ class FollowController extends Controller
         return response()->json(['message' => "You do not follow anymore $id"]);
     }
 
+   public function isFollowing($id)
+   {
+       $me = auth()->id();
+
+
+       $exists = DB::table('follows')
+           ->where('follower_id', $me)
+           ->where('followed_id', $id)
+           ->exists();
+
+       return response()->json(['is_following' => $exists]);
+   }
+
+
+
+
+
     public function followers($id)
     {
         $followers = DB::table('follows')

@@ -35,6 +35,8 @@ const addAvis = async () => {
     site_url: formData.site_url,
 
   })
+
+
 }
 
 </script>
@@ -151,7 +153,6 @@ const addAvis = async () => {
       </div>
     </main>
   </div>
-
 </template>
 
 <style scoped lang="scss">

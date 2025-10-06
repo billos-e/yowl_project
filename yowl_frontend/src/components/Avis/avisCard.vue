@@ -1,9 +1,9 @@
 <script setup>
-import { ref } from 'vue'
 
-import {onMounted} from "vue";
-
-import { useAvisStore } from "../../stores/Avis.js"
+ import { ref } from 'vue'
+ import {onMounted} from "vue";
+ import { useAvisStore } from "../../stores/Avis.js"
+ import editAvis from "./editAvis.vue"
 
 const props = defineProps({
 
@@ -194,6 +194,17 @@ const handleDelete = () => {
       </div>
     </div>
   </div>
+  <button>
+    Modifier
+  </button>
+
+  <button>
+    Supprimer
+  </button>
+
+  <editAvis
+      :formData="props.avis"
+  />
 </template>
 
 <style scoped lang="scss">

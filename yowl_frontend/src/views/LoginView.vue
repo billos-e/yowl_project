@@ -1,8 +1,10 @@
 <script setup>
 import { ref } from 'vue'
-import { useUsersStore } from '../store/user.js'
+import { useUsersStore } from '../stores/User.js'
+import { useRouter } from 'vue-router';
 
 const store = useUsersStore()
+const router = useRouter();
 
 const email = ref('')
 const password = ref('')
@@ -17,6 +19,9 @@ const login = async () => {
     email: email.value,
     password: password.value
   })
+
+  // console.log(store.currentUser);
+  store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AvisUser' });
 }
 </script>
 

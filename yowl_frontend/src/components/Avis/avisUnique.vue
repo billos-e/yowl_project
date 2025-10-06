@@ -41,6 +41,17 @@ const toggleDislike = async () => {
   const reset = await store.createVote(props.id, {
     'vote': 'dislike',
   })
+const handleDeleteComment = async () => {
+  avisUnique.value = await store.fetchSingleAvis(props.id)
+
+}
+
+const toggleDislike = async  () => {
+
+  const reset= await store.createVote(props.id,
+      {
+        'vote': 'dislike',
+      })
   dislikeCount.value = reset.dislike
   likeCount.value = reset.like
 };
@@ -250,6 +261,7 @@ const deleteAvis = async () => {
               :comment="reply"
               :depth="0"
               @comment_created="handleCreateComment"
+              @comment_deleted="handleDeleteComment"
           />
         </div>
 
