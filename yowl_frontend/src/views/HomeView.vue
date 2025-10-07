@@ -46,12 +46,20 @@ onMounted( async () => {
         <div class="text-2xl font-bold text-purple-600">YOWL</div>
 
         <div class="hidden md:flex items-center gap-8">
-          <a href="#" class="text-gray-700 hover:text-purple-600">Home</a>
-          <a href="#" class="text-gray-700 hover:text-purple-600">Espace partenariat</a>
-          <a href="#" class="text-gray-700 hover:text-purple-600">Tous les axis</a>
-          <a href="#" class="text-gray-700 hover:text-purple-600">Communauté</a>
+          <a href="" class="text-gray-700 hover:text-purple-600">Home</a>
+          <!-- <a href="#" class="text-gray-700 hover:text-purple-600">Espace partenariat</a> -->
+          <a href="allAvis" class="text-gray-700 hover:text-purple-600">Tous les avis</a>
+          <!-- <a href="#" class="text-gray-700 hover:text-purple-600">Communauté</a> -->
+           <button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium">
+            <a href="login" >
+            Se connecter
+            </a>
+          </button>
           <button class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2 rounded-full font-medium">
+            <a href="register" >
             S'inscrire
+          </a>
+            <!-- S'inscrire -->
           </button>
         </div>
 
@@ -72,7 +80,7 @@ onMounted( async () => {
             universel.</h1>
           <p class="max-w-2xl mb-6 font-light text-gray-500 lg:mb-8 md:text-lg lg:text-xl dark:text-gray-400">YOWL est la communauté où tu peux commenter n'importe quelle page web. Rejoins des millions de membres pour discuter, partager et découvrir le web autrement.</p>
 
-          <a href="#" class="inline-flex items-center bg-purple-600 justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
+          <a href="register" class="inline-flex items-center bg-purple-600 justify-center px-5 py-3 text-base font-medium text-center text-gray-900 border border-gray-300 rounded-lg hover:bg-gray-100 focus:ring-4 focus:ring-gray-100 dark:text-white dark:border-gray-700 dark:hover:bg-gray-700 dark:focus:ring-gray-800">
             S'inscrire
           </a>
           <div class="hidden lg:flex lg:gap-12 lg:mt-12">
@@ -352,9 +360,9 @@ onMounted( async () => {
         <div>
           <h3 class="font-bold text-lg mb-4">Liens utiles</h3>
           <ul class="space-y-3 text-sm text-gray-400">
-            <li><a href="#" class="hover:text-purple-600">Accueil</a></li>
-            <li><a href="#" class="hover:text-purple-600">S'inscrire</a></li>
-            <li><a href="#" class="hover:text-purple-600">Se connecter</a></li>
+            <li><a href="" class="hover:text-purple-600">Accueil</a></li>
+            <li><a href="register" class="hover:text-purple-600">S'inscrire</a></li>
+            <li><a href="login" class="hover:text-purple-600">Se connecter</a></li>
 
           </ul>
         </div>
