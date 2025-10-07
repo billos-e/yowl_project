@@ -3,9 +3,11 @@ import { reactive,ref ,computed} from 'vue'
 import {onMounted} from "vue";
 import {useAvisStore} from "../stores/Avis.js";
 import avisCard from "../components/Avis/avisCard.vue";
+import { useUsersStore } from '../stores/User.js';
 const store = useAvisStore();
+const userstore = useUsersStore()
 const allAvis = reactive([])
-const searchAvis=ref('es')
+const searchAvis=ref('')
 const site_name=ref([])
 const selectedOption=ref('')
 const selected=ref('')
@@ -20,7 +22,6 @@ const search = async () => {
 
   await store.fetchAvis(
       {
-
         search: searchAvis.value,
       }
   );
@@ -34,7 +35,6 @@ const doubleCount =  async () => {
 
   await store.fetchAvis(
       {
-
         order: selectedOption.value ,
         by_title: selected.value,
       }
@@ -110,13 +110,19 @@ const handle = async () => {
             <div class="sticky top-24 space-y-4">
               <!-- Profile Card -->
               <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div class="flex items-center gap-3 mb-4">
-                  <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full ring-2 ring-purple-100"></div>
-                  <div>
-                    <p class="font-semibold text-gray-900">Mon Profil</p>
-                    <p class="text-sm text-gray-500">@utilisateur</p>
+                <router-link :to="{ name: 'AvisUser' }"
+                  class="flex items-center gap-3 mb-4"
+                >
+                  <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center ring-2 ring-purple-100">
+                    <span class="text-white font-semibold text-lg">
+                      {{ userstore.currentUser?.username?.charAt(0).toUpperCase() || 'U' }}
+                    </span>
                   </div>
-                </div>
+                  <div>
+                    <p class="font-semibold text-gray-900">{{ userstore.currentUser?.username }}</p>
+                    <p class="text-sm text-gray-500">{{ userstore.currentUser?.email }}</p>
+                  </div>
+                </router-link>
                 <div class="flex gap-6 text-sm pt-4 border-t border-gray-100">
                   <div>
                     <p class="font-bold text-gray-900">128</p>
