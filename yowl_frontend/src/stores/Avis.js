@@ -1,6 +1,8 @@
 import api from '../api/utils.js'
 import {defineStore} from "pinia";
 
+
+
 export const useAvisStore = defineStore("avis", {
     state: () => ({
         avisList: [],
@@ -11,12 +13,16 @@ export const useAvisStore = defineStore("avis", {
 
     actions: {
 
-        async fetchAvis() {
+        async fetchAvis(payload) {
             this.loading = true;
+            console.log(payload)
             try {
-                const res = await api.get("/avis");
+                const res = await api.get(`/avis`, {
+                    params: payload
+                });
                 this.avisList = res.data;
-                console.log(this.avisList)
+                console.log(res.data) ;
+
             } catch (err) {
                 this.error = err.response?.data?.message || err.message;
             } finally {
@@ -29,6 +35,7 @@ export const useAvisStore = defineStore("avis", {
             try {
                 const res = await api.post("/avis", payload);
                 await this.fetchAvis();
+
                 return res.data;
             } catch (err) {
                 this.error = err.response?.data?.message || err.message;

@@ -6,6 +6,8 @@ import { useUsersStore } from "../../stores/User.js"
 
 const store = useAvisStore();
 const userstore = useUsersStore();
+const editing = ref(false);
+const editedContent = ref("");
 
 const props = defineProps({
   avis: {
@@ -74,13 +76,32 @@ const toggleliKe = async () => {
   dislikeCount.value = reset.dislike
 };
 
-const handleEdit = () => {
-  emit('edit', props.avis)
+const handleDelete = async () => {
+  if (confirm("Êtes-vous sûr de vouloir supprimer cet avis ?")) {
+    await store.deleteAvis(props.avis.id);
+
+    emit('delete')
+  }
+
 }
 
-const handleDelete = () => {
-  emit('delete', props.avis.id)
-}
+const handleEdit = () => {
+  editing.value = true;
+  editedContent.value = props.avis.content;
+};
+
+const saveEdit = async () => {
+  const updated = await store.updateAvis(props.avis.id, {
+    content: editedContent.value,
+  });
+  // avisUnique.value.content = updated.content;
+  editing.value = false;
+};
+
+const cancelEdit = () => {
+  editing.value = false;
+  editedContent.value = "";
+};
 </script>
 
 <template>
@@ -96,13 +117,32 @@ const handleDelete = () => {
             <p class="text-sm text-gray-500">Il y a 2h</p>
           </div>
 
-          <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug">
+          <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
             {{ avis.title }}
           </h3>
-          <p class="text-gray-700 leading-relaxed mb-4 text-pretty">
-            {{ avis.content }}
-          </p>
+          <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
+            <p>{{ avis.content }}</p>
+         </div>
+          <div v-else class="mb-3">
+                <textarea
+                    v-model="editedContent"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
+                    rows="6"
+                    placeholder="Modifier votre avis..."
+                ></textarea>
+            <div class="flex gap-2 mt-3">
+              <button @click="saveEdit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium text-sm transition">
+                Enregistrer
+              </button>
+              <button @click="cancelEdit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-medium text-sm transition">
+                Annuler
+              </button>
+            </div>
+          </div>
+
+
         </div>
+
 
         <div class="flex items-center gap-1 flex-shrink-0" v-if="userstore.currentUser.id === avis.user.id">
           <button

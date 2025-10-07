@@ -1,5 +1,5 @@
 <script setup>
-import { reactive } from 'vue'
+import { ref , reactive } from 'vue'
 import {onMounted} from "vue";
 import {useAvisStore} from "../../stores/Avis.js"
 import avisCard from "../Avis/avisCard.vue"
@@ -12,12 +12,17 @@ const props = defineProps({
     required: true,
   }
 })
-const avisAboutUser = reactive({})
+const avisAboutUser = ref([])
 
 onMounted(async () => {
-  const result= await store.getAvisByUser(props.id);
-  Object.assign(avisAboutUser, result);
+  avisAboutUser.value =  await store.getAvisByUser(props.id);
+
 })
+
+const handle = async () => {
+  alert("je suis dans handle")
+  avisAboutUser.value =  await store.getAvisByUser(props.id);
+}
 </script>
 
 <template>
@@ -25,6 +30,7 @@ onMounted(async () => {
   <avisCard
       v-for= "avis in avisAboutUser" :key="avis.id"
       :avis="avis"
+      @delete="handle"
   />
 
 </template>

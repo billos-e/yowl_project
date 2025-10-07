@@ -12,15 +12,54 @@ class AvisController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
 
+        $query=Avis::with('user', 'replies' )
+                           ->whereNull('parent_id');
+
+            if ($request->filled('search')) {
+                            $request->validate([
+                            'search' => 'string',
+                               ]);
+                           $search = $request->input('search');
+
+                           return $query
+                               ->where(function ($query) use ($search) {
+                                   $query->where('title', 'LIKE', "%{$search}%")
+                                        ->orWhere('content', 'LIKE', "%{$search}%");
+                               })
+
+                               ->latest()
+                             ->get();
+             }
+
+         if ($request->filled('order')) {
+
+             if ($request->input('order') === '1') {
+
+             $query
+             ->orderBy('title');
+             }
+             else {
+
+             $query
+                          ->orderByDesc('title');
+             }
+         }
+
+         if ($request->filled('by_title')) {
+
+            $query
+                         ->where('site_title', '=',  $request->input('by_title'));
+
+         }
 
 
-        return Avis::with('user', 'replies' )
-            ->whereNull('parent_id')
-            ->latest()
-            ->get();
+        $query->latest();
+
+          return $query->get();
+
     }
 
     public function getAvisByUser(User $user)
