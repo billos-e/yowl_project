@@ -80,14 +80,17 @@ onMounted(() => {
                 </div>
 
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center gap-2">
-                    <h3 class="font-medium text-gray-900 truncate">
-                      {{ user.name || user.username }}
-                    </h3>
-                  </div>
-                  <p class="text-sm text-gray-600 truncate">
-                    @{{ user.username }}
-                  </p>
+                  <router-link :to="{ name: 'ShowUser', params: { id: user?.id } }">
+
+                    <div class="flex items-center gap-2">
+                      <h3 class="font-medium text-gray-900 truncate">
+                        {{ user.name || user.username }}
+                      </h3>
+                    </div>
+                    <p class="text-sm text-gray-600 truncate">
+                      {{ user.email }}
+                    </p>
+                  </router-link>
                 </div>
               </div>
 
