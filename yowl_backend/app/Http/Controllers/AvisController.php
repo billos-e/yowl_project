@@ -159,7 +159,9 @@ class AvisController extends Controller
         }
 
         $avis->delete();
+         if (!$avis->parent_id) {
+                 return response()->json(['message' => 'Deleted successfully']);
 
-        return response()->json(['message' => 'Deleted successfully']);
+         }
     }
 }
