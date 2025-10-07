@@ -123,6 +123,7 @@ const toggleReplies = () => {
 
           <div class="relative">
             <button
+                v-if="userstore.currentUser?.id === props.comment.user?.id"
                 @click="showMenu = !showMenu"
                 class="p-1 text-gray-400 hover:text-gray-600 rounded transition"
                 @blur="setTimeout(() => showMenu = false, 200)"
@@ -133,14 +134,14 @@ const toggleReplies = () => {
             </button>
 
             <div v-if="showMenu" class="absolute right-0 mt-1 w-40 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-10">
-              <button v-if="userstore.currentUser.id === props.comment.user.id"
+              <button
                   @click="enableEdit"
                   class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
               >
                 <span>✏️</span>
                 <span>Modifier</span>
               </button>
-              <button v-if="userstore.currentUser.id === props.comment.user.id"
+              <button
                   @click="deleteComment"
                   class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
               >
