@@ -82,7 +82,7 @@ export const useAvisStore = defineStore("avis", {
             try {
                 const response = await api.get(`/avis/${id}`)
                 this.selectedAvis = response.data
-                console.log(this.selectedAvis)
+                // console.log(this.selectedAvis)
                 return response.data
             } catch (e) {
                 this.error = e.response?.data?.message || e.message;
