@@ -1,5 +1,5 @@
 <script setup>
-import { useRoute } from 'vue-router';
+import { useRoute, useRouter } from 'vue-router';
 import { useUsersStore } from '../stores/User';
 import { onMounted, ref } from 'vue';
 import avisListforUser from '../components/Avis/avisListforUser.vue'
@@ -9,11 +9,12 @@ import { ArrowLeft, MapPin, Calendar, Link as LinkIcon } from 'lucide-vue-next';
 const store = useUsersStore();
 const route = useRoute();
 const id = route.params.id;
-
+const router = useRouter()
 let username = ref('');
 let email = ref('');
 
 onMounted(async () => {
+  if (store.currentUser.id === Number(id )) router.push({ name: 'AvisUser' });
   const user = await store.getUserById(id);
   username.value = user.username;
   email.value = user.email;
