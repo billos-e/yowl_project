@@ -14,15 +14,19 @@ const login = async () => {
     alert('Veuillez remplir tous les champs')
     return
   }
- alert('test')
+//  alert('test')
   await store.doLogin({
     email: email.value,
     password: password.value
   })
-
-  console.log(store.currentUser);
-   store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AvisUser' });
+  
+  // console.log(store.currentUser);
+  store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AllAvis' });
 }
+ if(store.currentUser) {
+    router.push({ name: 'AllAvis' });
+  }
+
 </script>
 
 <template>
