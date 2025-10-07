@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
 import editAvis from "./editAvis.vue"
 import { useUsersStore } from "../../stores/User.js"
@@ -68,6 +68,35 @@ const toggleDislike = async () => {
   likeCount.value = reset.like
 };
 
+const timeDiff = (date) => {
+  const creatDate = new Date(date);
+  const today = new Date();
+
+  console.log(date);
+  
+  const diffInSeconds = Math.floor((today - creatDate) / 1000);
+
+  if (diffInSeconds < 60) {
+    return `Il y a ${diffInSeconds} seconde${diffInSeconds > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (60*60)) {
+    const minutes = Math.floor(diffInSeconds / 60);
+    return `Il y a ${minutes} minute${minutes > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (24*60*60)) {
+    const hours = Math.floor(diffInSeconds / (60*60));
+    return `Il y a ${hours} heure${hours > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (30*24*60*60)) { 
+    const days = Math.floor(diffInSeconds / (24*60*60));
+    return `Il y a ${days} jour${days > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (12*30*24*60*60)) { 
+    const months = Math.floor(diffInSeconds / (30*24*60*60));
+    return `Il y a ${months} mois`; 
+  } else {
+    const years = Math.floor(diffInSeconds / (12*30*24*60*60));
+    return `Il y a ${years} an${years > 1 ? 's' : ''}`;
+  }
+
+};
+
 const toggleliKe = async () => {
   const reset = await store.createVote(props.avis.id, {
     'vote': 'like',
@@ -116,7 +145,7 @@ const cancelEdit = () => {
           >
             <p class="font-bold text-gray-900">{{ avis.user.username }}</p>
             <span class="text-gray-400">·</span>
-            <p class="text-sm text-gray-500">Il y a 2h</p>
+            <p class="text-sm text-gray-500">{{ timeDiff(avis.created_at) }}</p>
           </router-link>
 
           <router-link :to="{ name: 'AvisUnique', params: { id: avis?.id } }">
