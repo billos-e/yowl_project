@@ -80,14 +80,13 @@ const saveEdit = async () => {
 const deleteComment = async () => {
   showMenu.value = false;
   if (confirm("Êtes-vous sûr de vouloir supprimer ce commentaire ?")) {
-    const deleted = await store.deleteAvis(props.comment.id);
-    if (deleted) {
-      emit("comment_deleted", props.comment.id)
-    }
+    await store.deleteAvis(props.comment.id);
+    emit("comment_deleted")
+
   }
-  await store.deleteAvis(props.comment.id);
-  emit("comment_deleted")
-  alert("Deleted");
+
+
+
 }
 
 const toggleReplies = () => {

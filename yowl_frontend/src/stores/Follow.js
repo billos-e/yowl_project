@@ -1,5 +1,6 @@
 import api from '../api/utils.js'
 import {defineStore} from "pinia";
+import { useToast } from "vue-toastification";
 
 
 export const useFollowStore = defineStore('follow', {
@@ -20,7 +21,9 @@ export const useFollowStore = defineStore('follow', {
         async followUser(profileId) {
             try {
                 const res = await api.post(`/users/${profileId}/follow`)
-                console.log(res.data.message)
+                const toast = useToast();
+                toast.success(`Vous le suivez maintenant 😍`)
+                console.log(res.data)
             } catch (error) {
                 console.error(error.response?.data?.message || error.message)
             }

@@ -1,5 +1,6 @@
 import api from '../api/utils.js'
 import {defineStore} from "pinia";
+import { useToast } from "vue-toastification";
 
 
 
@@ -35,10 +36,16 @@ export const useAvisStore = defineStore("avis", {
             try {
                 const res = await api.post("/avis", payload);
                 await this.fetchAvis();
+                const toast=useToast();
+                if (!res.data.parent_id) {
+                    toast.success("🎉 Votre avis a été publié ! Merci de contribuer à la communauté")
+                }
 
                 return res.data;
             } catch (err) {
                 this.error = err.response?.data?.message || err.message;
+                const toast=useToast();
+                toast.error("Oups… Impossible de publier l’avis. Essayez à nouveau ")
                 throw err;
             } finally {
                 this.loading = false;
@@ -51,6 +58,11 @@ export const useAvisStore = defineStore("avis", {
             try {
                 const res = await api.put(`/avis/${id}`, payload);
                 await this.fetchAvis()
+                const toast=useToast();
+                if (!res.data.parent_id) {
+                    toast.success("Votre avis a été mis à jour avec succès 💖")
+
+                }
                 return res.data
             } catch (e) {
                 this.error = e.response?.data?.message || e.message;
@@ -64,8 +76,12 @@ export const useAvisStore = defineStore("avis", {
             this.loading = true
             this.error = null
             try {
-                await api.delete(`/avis/${id}`)
+              const res=  await api.delete(`/avis/${id}`)
+                const toast=useToast();
+                if (res.data.message) {
+                    toast.success("Votre avis a été supprimé ✅, vous pouvez toujours en poster un nouveau !")
 
+                }
                 await this.fetchAvis()
 
             } catch (e) {

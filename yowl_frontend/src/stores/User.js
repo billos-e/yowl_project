@@ -1,6 +1,8 @@
 import { defineStore } from 'pinia'
 import api, { removeToken, setToken } from '../api/utils';
 import auth from '../api/auth';
+import { useToast } from "vue-toastification";
+
 
 const route = '/user';
 
@@ -39,7 +41,8 @@ export const useUsersStore = defineStore('board', {
 
             if (response) {
                 console.log(response.message);
-                
+                const toast = useToast();
+                toast.success(`Bienvenue ${response.user.username} ! Votre compte a été créé.`)
                 return true;
             }
             return false;
@@ -51,7 +54,8 @@ export const useUsersStore = defineStore('board', {
             if (response) {
                 this.currentUser = response.user;
                 setToken(response.token);
-
+                const toast = useToast();
+                toast.success(`Salut ${response.user.username} ! Vous êtes connecté.`)
                 console.log(response.message);
             }
         },
@@ -60,7 +64,10 @@ export const useUsersStore = defineStore('board', {
             await auth.logout();
 
             removeToken();
-            this.currentUser = null;            
+            this.currentUser = null;
+            const toast = useToast();
+            toast.error('Vous êtes déconnecté. À bientôt !')
+            window.location.href = '/allavis'
         },
 
         // method user 

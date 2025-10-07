@@ -41,7 +41,7 @@ const addAvis = async () => {
 
 
   });
-
+  toast.success('Felicitation! Votre avis est en ligne ')
   router.push('/allAvis');
 
 }
