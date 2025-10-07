@@ -12,9 +12,8 @@ const selected=ref('')
 
 onMounted(async () => {
    await store.fetchAvis(
-
   );
-  // console.log(result)
+  updateSiteNames()
 })
 
 const search = async () => {
@@ -25,10 +24,12 @@ const search = async () => {
         search: searchAvis.value,
       }
   );
+
+  // updateSiteNames()
 }
 
 
-const doubleCount = ( async () => {
+const doubleCount =  async () => {
 
 
   await store.fetchAvis(
@@ -38,37 +39,53 @@ const doubleCount = ( async () => {
         by_title: selected.value,
       }
   );
-})
 
-const titres = store.avisList.map(item => item.site_title)
-const titresUniques = new Set(titres)
-site_name.value = [...titresUniques]
+  // updateSiteNames()
+}
 
-console.log(site_name.value)
+const updateSiteNames = () => {
+  const titres = store.avisList.map(item => item.site_title)
+  const titresUniques = new Set(titres)
+  site_name.value = [...titresUniques]
+}
+// const titres = store.avisList.map(item => item.site_title)
+
+
+
+const handle = async () => {
+
+  await store.fetchAvis()
+}
 
 
 </script>
 
 <template>
 
-  <div>
-    <select v-model="selectedOption">
-      <option disabled value="">Veuillez sélectionner une option</option>
-      <option value="1">Ordonner par ordre alphabétique</option>
-      <option value="2">Ordonner par ordre désalphabétique</option>
-    </select>
 
-    <select v-model="selected">
-      <option disabled value="">Veuillez sélectionner une option</option>
-      <option :value="name" v-for="name in site_name" > {{ name }} </option>
+    <div class="bg-white p-4 rounded-lg shadow-sm mb-6 flex flex-wrap gap-4 items-center">
+      <!-- Tri -->
+      <select v-model="selectedOption" class="border border-gray-300 rounded-lg px-3 py-2">
+        <option disabled value="">Trier par</option>
+        <option value="1">Ordre alphabétique</option>
+        <option value="2">Ordre désalphabétique</option>
+      </select>
 
-    </select>
+      <!-- Filtrer par site -->
+      <select v-model="selected" class="border border-gray-300 rounded-lg px-3 py-2">
+        <option disabled value="">Filtrer par site</option>
+        <option v-for="name in site_name" :key="name" :value="name">{{ name }}</option>
+      </select>
 
-
-    <button @click="doubleCount" >Tester</button>
-  </div>
+      <!-- Bouton -->
+      <button
+          @click="doubleCount"
+          class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium"
+      >
+        Appliquer
+      </button>
+    </div>
     <div class="min-h-screen bg-gray-50">
-
       <header class="bg-white border-b border-gray-200 py-4 px-6 lg:px-20 sticky top-0 z-50">
         <nav class="flex items-center justify-between">
           <div class="text-2xl font-bold text-purple-600">YOWL</div>
@@ -86,66 +103,93 @@ console.log(site_name.value)
         </nav>
       </header>
 
-      <section class="bg-gradient-to-br from-purple-600 to-purple-800 text-white px-6 lg:px-20 py-16 lg:py-20">
-        <div class="max-w-4xl mx-auto text-center">
-          <h1 class="text-4xl lg:text-5xl font-bold mb-6">
-            Découvrez tous les avis
-          </h1>
-          <p class="text-lg lg:text-xl text-white/90 mb-8 max-w-2xl mx-auto">
-            Explorez les discussions et opinions partagées par la communauté YOWL sur le contenu web.
-          </p>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
 
-          <div class="max-w-2xl mx-auto">
-            <div class="relative">
-              <input v-model="searchAvis"
-                     @keyup.enter="search"
-                     @blur="search"
-                  type="text"
-                  placeholder="Rechercher un avis..."
-                  class="w-full px-6 py-4 pr-12 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-white shadow-lg"
-              >
-              <button class="absolute right-3 top-1/2 -translate-y-1/2 bg-purple-600 hover:bg-purple-700 text-white p-2.5 rounded-lg">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <aside class="hidden lg:block lg:col-span-3">
+            <div class="sticky top-24 space-y-4">
+              <!-- Profile Card -->
+              <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                <div class="flex items-center gap-3 mb-4">
+                  <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full ring-2 ring-purple-100"></div>
+                  <div>
+                    <p class="font-semibold text-gray-900">Mon Profil</p>
+                    <p class="text-sm text-gray-500">@utilisateur</p>
+                  </div>
+                </div>
+                <div class="flex gap-6 text-sm pt-4 border-t border-gray-100">
+                  <div>
+                    <p class="font-bold text-gray-900">128</p>
+                    <p class="text-gray-500">Avis</p>
+                  </div>
+                  <div>
+                    <p class="font-bold text-gray-900">1.2k</p>
+                    <p class="text-gray-500">Abonnés</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-4">
+                <h3 class="font-bold text-gray-900 mb-3 px-2">Navigation</h3>
+                <nav class="space-y-1">
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Accueil</span>
+                  </a>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-purple-600 bg-purple-50 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Discussions</span>
+                  </a>
+                  <a href="#" class="flex items-center gap-3 px-3 py-2.5 text-gray-600 hover:text-gray-900 hover:bg-gray-50 rounded-lg transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="text-sm font-medium">Profil</span>
+                  </a>
+                </nav>
+              </div>
+            </div>
+          </aside>
+
+          <main class="lg:col-span-6">
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4 p-5">
+              <h2 class="text-xl font-bold text-gray-900 mb-4">Fil d'actualité</h2>
+              <div class="relative">
+                <input
+                    v-model="searchAvis"
+                    @keyup.enter="search"
+                    @blur="search"
+                    type="text"
+                    placeholder="Rechercher des avis..."
+                    class="w-full px-4 py-3 pl-11 bg-gray-50 border border-gray-200 rounded-lg text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition"
+                >
+                <svg class="w-5 h-5 absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
                 </svg>
-              </button>
+              </div>
             </div>
-          </div>
+
+            <div class="space-y-4">
+              <avisCard
+                  v-for="avis in store.avisList"
+                  :key="avis.id"
+                  :avis="avis"
+                  @delete="handle"
+              />
+            </div>
+          </main>
+
+
+          <aside class="hidden lg:block lg:col-span-3">
+
+          </aside>
+
         </div>
-      </section>
-
-
-      <section class="px-6 lg:px-20 py-12">
-        <div class="max-w-6xl mx-auto">
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-
-            <avisCard
-                v-for= "avis in store.avisList" :key="avis.id"
-                :avis="avis"
-            />
-          </div>
-
-          <div class="flex justify-center items-center gap-2 mt-12">
-            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 disabled:opacity-50" disabled>
-              Précédent
-            </button>
-            <button class="px-4 py-2 bg-purple-600 text-white rounded-lg font-medium">
-              1
-            </button>
-            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-              2
-            </button>
-            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-              3
-            </button>
-
-            <button class="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50">
-              Suivant
-            </button>
-          </div>
-        </div>
-      </section>
-
+      </div>
     </div>
 
 

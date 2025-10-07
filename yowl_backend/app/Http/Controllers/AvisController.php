@@ -56,6 +56,8 @@ class AvisController extends Controller
          }
 
 
+        $query->latest();
+
           return $query->get();
 
     }

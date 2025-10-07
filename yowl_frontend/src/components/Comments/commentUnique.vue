@@ -85,8 +85,10 @@ const deleteComment = async () => {
       emit("comment_deleted", props.comment.id)
     }
   }
+  await store.deleteAvis(props.comment.id);
+  emit("comment_deleted")
+  alert("Deleted");
 }
-
 
 const toggleReplies = () => {
   showReplies.value = !showReplies.value;
