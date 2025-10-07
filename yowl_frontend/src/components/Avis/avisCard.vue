@@ -150,13 +150,15 @@ const cancelEdit = () => {
             <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
               {{ avis.title }}
             </h3>
+          </router-link>
             <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
               <p>{{ avis.content }}</p>
             </div>
+
             <div v-else class="mb-3">
                   <textarea
                       v-model="editedContent"
-                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-gray-900"
                       rows="6"
                       placeholder="Modifier votre avis..."
                   ></textarea>
@@ -169,7 +171,7 @@ const cancelEdit = () => {
                 </button>
               </div>
             </div>
-          </router-link>
+
 
         </div>
 

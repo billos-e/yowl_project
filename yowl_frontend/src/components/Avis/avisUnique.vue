@@ -1,9 +1,10 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick, } from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
 import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
+import { useRouter } from 'vue-router'
 
 const props = defineProps({
   id: {
@@ -23,10 +24,12 @@ const openform = ref(false);
 const editing = ref(false);
 const editedContent = ref("");
 const showMenu = ref(false);
+const router = useRouter()
 
 
 onMounted(async () => {
   avisUnique.value = await store.fetchSingleAvis(props.id)
+  if (avisUnique.value.parent_id)  { await router.push({ name: 'AvisUnique', params: { id: avisUnique.value.parent_id } }); return }
   afficheLogin.value = true
   afficheCountComment.value = true
   console.log(`Avis ${avisUnique.value?.title} fetched`)

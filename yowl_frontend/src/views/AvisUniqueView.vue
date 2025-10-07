@@ -32,7 +32,8 @@ if(!users.currentUser) router.push({ name: 'home' });
   </header>
 
   <avisUnique
-      :id= "id"
+      :id= "route.params.id"
+      :key="route.params.id"
    />
 </template>
 
