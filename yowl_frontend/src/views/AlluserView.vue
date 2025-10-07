@@ -3,11 +3,16 @@ import { onMounted, ref, computed } from 'vue';
 import { useUsersStore } from '../stores/User';
 import followOrUnfollow from '../components/Follow/followOrUnfollow.vue'
 import { Search, Users } from 'lucide-vue-next';
+import { useRouter } from 'vue-router';
 
 const store = useUsersStore();
 const users = ref([]);
 const searchQuery = ref('');
+const router = useRouter();
 const emit = defineEmits(['close']);
+
+if(!store.currentUser) router.push({ name: 'home' });
+
 
 // Filtrer les utilisateurs selon la recherche
 const filteredUsers = computed(() => {
