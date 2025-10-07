@@ -28,7 +28,7 @@ onMounted(async () => {
   avisUnique.value = await store.fetchSingleAvis(props.id)
   afficheLogin.value = true
   afficheCountComment.value = true
-  console.log(avisUnique.value)
+  console.log(`Avis ${avisUnique.value?.title} fetched`)
   const liketable = await store.getVotesByAvis(props.id)
   likeCount.value = liketable.like
   dislikeCount.value = liketable.dislike
@@ -110,9 +110,11 @@ const deleteAvis = async () => {
             <div class="flex-1 min-w-0">
               <div class="flex items-start justify-between">
                 <div>
-                  <p v-if="afficheLogin && avisUnique.user" class="font-bold text-gray-900 text-base hover:underline cursor-pointer">
-                    {{ avisUnique.user.username }}
-                  </p>
+                  <router-link :to="{ name: 'ShowUser', params: { id: avisUnique.user?.id } }">
+                    <p v-if="afficheLogin && avisUnique.user" class="font-bold text-gray-900 text-base hover:underline cursor-pointer">
+                      {{ avisUnique.user.username }}
+                    </p>
+                  </router-link>
                   <p class="text-sm text-gray-500">
                     {{ new Date(avisUnique.created_at).toLocaleDateString('fr-FR', {
                     day: 'numeric',
