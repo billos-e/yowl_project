@@ -4,18 +4,33 @@ import {onMounted} from "vue";
 import {useAvisStore} from "../stores/Avis.js";
 import avisCard from "../components/Avis/avisCard.vue";
 import { useUsersStore } from '../stores/User.js';
+import { useRouter } from 'vue-router';
+import { useFollowStore } from '../stores/Follow.js';
+
 const store = useAvisStore();
 const userstore = useUsersStore()
+const followStore = useFollowStore()
 const allAvis = reactive([])
 const searchAvis=ref('')
 const site_name=ref([])
 const selectedOption=ref('')
 const selected=ref('')
+const router = useRouter()
+
+const userStats = reactive({
+  posts: 0,
+  following: 0,
+  followers: 0
+});
+
+if(!userstore.currentUser) router.push({ name: 'home' });
 
 onMounted(async () => {
-   await store.fetchAvis(
-  );
-  updateSiteNames()
+  await store.fetchAvis();
+  updateSiteNames();
+  updateUserInfos();
+  
+  console.log(userStats);
 })
 
 const search = async () => {
@@ -50,6 +65,17 @@ const updateSiteNames = () => {
 }
 // const titres = store.avisList.map(item => item.site_title)
 
+const updateUserInfos = async () => {
+  const id = userstore.currentUser.id;
+  const ownPostsList = await store.getAvisByUser(id);
+  const ownFollower = await followStore.followers(id);
+  const ownFollowing = await followStore.followings(id);
+
+  userStats.followers = ownFollower.length
+  userStats.following = ownFollowing.length
+  userStats.posts = ownPostsList.length 
+  
+}
 
 
 const handle = async () => {
@@ -125,11 +151,11 @@ const handle = async () => {
                 </router-link>
                 <div class="flex gap-6 text-sm pt-4 border-t border-gray-100">
                   <div>
-                    <p class="font-bold text-gray-900">128</p>
+                    <p class="font-bold text-gray-900">{{ userStats.posts }}</p>
                     <p class="text-gray-500">Avis</p>
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900">1.2k</p>
+                    <p class="font-bold text-gray-900">{{ userStats.followers }}</p>
                     <p class="text-gray-500">Abonnés</p>
                   </div>
                 </div>
