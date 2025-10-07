@@ -4,7 +4,6 @@ import { useAvisStore } from "../../stores/Avis.js"
 import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
-import { useRouter } from 'vue-router'
 
 const props = defineProps({
   id: {
@@ -24,9 +23,7 @@ const openform = ref(false);
 const editing = ref(false);
 const editedContent = ref("");
 const showMenu = ref(false);
-const router = useRouter();
 
-if(!userstore.currentUser) router.push({ name: 'home' });
 
 onMounted(async () => {
   avisUnique.value = await store.fetchSingleAvis(props.id)
