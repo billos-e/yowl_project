@@ -1,6 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useUsersStore } from '../stores/User.js'
+import { useRouter } from 'vue-router'
 
 const store = useUsersStore()
 
@@ -13,6 +14,12 @@ const password = ref('')
 const confirmPassword = ref('')
 
 const birthday = ref('')
+
+const router = useRouter()
+
+if(store.currentUser) {
+    router.push({ name: 'AllAvis' });
+  }
 
 const register = async () => {
 
@@ -63,9 +70,8 @@ const register = async () => {
   if (success) {
 
     alert('Inscription réussie ! Vous pouvez vous connecter.')
-
+    router.push({ name: 'Login' });
   }
-
 }
 </script>
 
