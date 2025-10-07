@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, computed } from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
 import editAvis from "./editAvis.vue"
 import { useUsersStore } from "../../stores/User.js"
@@ -68,6 +68,33 @@ const toggleDislike = async () => {
   likeCount.value = reset.like
 };
 
+const timeDiff = (date) => {
+  const creatDate = new Date(date);
+  const today = new Date();
+  
+  const diffInSeconds = Math.floor((today - creatDate) / 1000);
+
+  if (diffInSeconds < 60) {
+    return `Il y a ${diffInSeconds} seconde${diffInSeconds > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (60*60)) {
+    const minutes = Math.floor(diffInSeconds / 60);
+    return `Il y a ${minutes} minute${minutes > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (24*60*60)) {
+    const hours = Math.floor(diffInSeconds / (60*60));
+    return `Il y a ${hours} heure${hours > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (30*24*60*60)) { 
+    const days = Math.floor(diffInSeconds / (24*60*60));
+    return `Il y a ${days} jour${days > 1 ? 's' : ''}`;
+  } else if (diffInSeconds < (12*30*24*60*60)) { 
+    const months = Math.floor(diffInSeconds / (30*24*60*60));
+    return `Il y a ${months} mois`; 
+  } else {
+    const years = Math.floor(diffInSeconds / (12*30*24*60*60));
+    return `Il y a ${years} an${years > 1 ? 's' : ''}`;
+  }
+
+};
+
 const toggleliKe = async () => {
   const reset = await store.createVote(props.avis.id, {
     'vote': 'like',
@@ -111,35 +138,38 @@ const cancelEdit = () => {
         <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex-shrink-0 ring-2 ring-purple-100"></div>
 
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-2 mb-1">
+          <router-link :to="{ name: 'ShowUser', params: { id: avis.user?.id } }"
+            class="flex items-center gap-2 mb-1"
+          >
             <p class="font-bold text-gray-900">{{ avis.user.username }}</p>
             <span class="text-gray-400">·</span>
-            <p class="text-sm text-gray-500">Il y a 2h</p>
-          </div>
+            <p class="text-sm text-gray-500">{{ timeDiff(avis.created_at) }}</p>
+          </router-link>
 
-          <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
-            {{ avis.title }}
-          </h3>
-          <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
-            <p>{{ avis.content }}</p>
-         </div>
-          <div v-else class="mb-3">
-                <textarea
-                    v-model="editedContent"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
-                    rows="6"
-                    placeholder="Modifier votre avis..."
-                ></textarea>
-            <div class="flex gap-2 mt-3">
-              <button @click="saveEdit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium text-sm transition">
-                Enregistrer
-              </button>
-              <button @click="cancelEdit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-medium text-sm transition">
-                Annuler
-              </button>
+          <router-link :to="{ name: 'AvisUnique', params: { id: avis?.id } }">
+            <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
+              {{ avis.title }}
+            </h3>
+            <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
+              <p>{{ avis.content }}</p>
             </div>
-          </div>
-
+            <div v-else class="mb-3">
+                  <textarea
+                      v-model="editedContent"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
+                      rows="6"
+                      placeholder="Modifier votre avis..."
+                  ></textarea>
+              <div class="flex gap-2 mt-3">
+                <button @click="saveEdit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium text-sm transition">
+                  Enregistrer
+                </button>
+                <button @click="cancelEdit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-medium text-sm transition">
+                  Annuler
+                </button>
+              </div>
+            </div>
+          </router-link>
 
         </div>
 
@@ -234,14 +264,17 @@ const cancelEdit = () => {
           </span>
         </button>
 
-        <button class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 transition group flex-1 justify-center">
+        <router-link 
+          class="flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-blue-50 transition group flex-1 justify-center"
+          :to="{ name: 'AvisUnique', params: { id: avis?.id } }"
+        >
           <svg class="w-5 h-5 text-gray-500 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
           </svg>
           <span class="text-sm font-semibold text-gray-700 group-hover:text-blue-600 transition">
             {{ avis.replies.length }}
           </span>
-        </button>
+        </router-link>
 
       </div>
     </div>

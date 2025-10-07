@@ -109,9 +109,11 @@ const toggleReplies = () => {
       <div class="flex-1 min-w-0">
         <div class="flex items-start justify-between gap-2 mb-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-semibold text-gray-900 text-sm sm:text-base">
-              {{ props.comment.user.username }}
-            </span>
+            <router-link :to="{ name: 'ShowUser', params: { id: props.comment.user?.id } }">
+              <span class="font-semibold text-gray-900 text-sm sm:text-base">
+                {{ props.comment.user.username }}
+              </span>
+            </router-link>
             <span class="text-xs text-gray-500">
               {{ new Date(props.comment.created_at).toLocaleDateString('fr-FR', {
               day: 'numeric',
@@ -123,6 +125,7 @@ const toggleReplies = () => {
 
           <div class="relative">
             <button
+                v-if="userstore.currentUser?.id === props.comment.user?.id"
                 @click="showMenu = !showMenu"
                 class="p-1 text-gray-400 hover:text-gray-600 rounded transition"
                 @blur="setTimeout(() => showMenu = false, 200)"
@@ -133,14 +136,14 @@ const toggleReplies = () => {
             </button>
 
             <div v-if="showMenu" class="absolute right-0 mt-1 w-40 bg-white rounded-lg shadow-lg border border-gray-200 py-1 z-10">
-              <button v-if="userstore.currentUser.id === props.comment.user.id"
+              <button
                   @click="enableEdit"
                   class="w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-2"
               >
                 <span>✏️</span>
                 <span>Modifier</span>
               </button>
-              <button v-if="userstore.currentUser.id === props.comment.user.id"
+              <button
                   @click="deleteComment"
                   class="w-full px-4 py-2 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-2"
               >

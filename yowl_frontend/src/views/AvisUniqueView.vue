@@ -2,12 +2,14 @@
 import { ref, onMounted } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import avisUnique from '../components/Avis/avisUnique.vue'
-
-
+import { useUsersStore } from '../stores/User';
 
 const route=useRoute()
 const router=useRouter()
+const users = useUsersStore()
 const id=route.params.id
+
+if(!users.currentUser) router.push({ name: 'home' });
 
 </script>
 

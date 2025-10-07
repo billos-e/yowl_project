@@ -3,24 +3,40 @@ import { reactive,ref ,computed} from 'vue'
 import {onMounted} from "vue";
 import {useAvisStore} from "../stores/Avis.js";
 import avisCard from "../components/Avis/avisCard.vue";
+import { useUsersStore } from '../stores/User.js';
+import { useRouter } from 'vue-router';
+import { useFollowStore } from '../stores/Follow.js';
+
 const store = useAvisStore();
+const userstore = useUsersStore()
+const followStore = useFollowStore()
 const allAvis = reactive([])
-const searchAvis=ref('es')
+const searchAvis=ref('')
 const site_name=ref([])
 const selectedOption=ref('')
 const selected=ref('')
+const router = useRouter()
+
+const userStats = reactive({
+  posts: 0,
+  following: 0,
+  followers: 0
+});
+
+if(!userstore.currentUser) router.push({ name: 'home' });
 
 onMounted(async () => {
-   await store.fetchAvis(
-  );
-  updateSiteNames()
+  await store.fetchAvis();
+  updateSiteNames();
+  updateUserInfos();
+  
+  console.log(userStats);
 })
 
 const search = async () => {
 
   await store.fetchAvis(
       {
-
         search: searchAvis.value,
       }
   );
@@ -34,7 +50,6 @@ const doubleCount =  async () => {
 
   await store.fetchAvis(
       {
-
         order: selectedOption.value ,
         by_title: selected.value,
       }
@@ -50,6 +65,17 @@ const updateSiteNames = () => {
 }
 // const titres = store.avisList.map(item => item.site_title)
 
+const updateUserInfos = async () => {
+  const id = userstore.currentUser.id;
+  const ownPostsList = await store.getAvisByUser(id);
+  const ownFollower = await followStore.followers(id);
+  const ownFollowing = await followStore.followings(id);
+
+  userStats.followers = ownFollower.length
+  userStats.following = ownFollowing.length
+  userStats.posts = ownPostsList.length 
+  
+}
 
 
 const handle = async () => {
@@ -110,20 +136,26 @@ const handle = async () => {
             <div class="sticky top-24 space-y-4">
               <!-- Profile Card -->
               <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
-                <div class="flex items-center gap-3 mb-4">
-                  <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full ring-2 ring-purple-100"></div>
-                  <div>
-                    <p class="font-semibold text-gray-900">Mon Profil</p>
-                    <p class="text-sm text-gray-500">@utilisateur</p>
+                <router-link :to="{ name: 'AvisUser' }"
+                  class="flex items-center gap-3 mb-4"
+                >
+                  <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex items-center justify-center ring-2 ring-purple-100">
+                    <span class="text-white font-semibold text-lg">
+                      {{ userstore.currentUser?.username?.charAt(0).toUpperCase() || 'U' }}
+                    </span>
                   </div>
-                </div>
+                  <div>
+                    <p class="font-semibold text-gray-900">{{ userstore.currentUser?.username }}</p>
+                    <p class="text-sm text-gray-500">{{ userstore.currentUser?.email }}</p>
+                  </div>
+                </router-link>
                 <div class="flex gap-6 text-sm pt-4 border-t border-gray-100">
                   <div>
-                    <p class="font-bold text-gray-900">128</p>
+                    <p class="font-bold text-gray-900">{{ userStats.posts }}</p>
                     <p class="text-gray-500">Avis</p>
                   </div>
                   <div>
-                    <p class="font-bold text-gray-900">1.2k</p>
+                    <p class="font-bold text-gray-900">{{ userStats.followers }}</p>
                     <p class="text-gray-500">Abonnés</p>
                   </div>
                 </div>
