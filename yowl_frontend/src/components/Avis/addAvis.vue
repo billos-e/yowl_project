@@ -3,6 +3,10 @@
 import {reactive} from "vue";
 
 import {useAvisStore} from "../../stores/Avis.js";
+import { useToast } from "vue-toastification";
+
+const toast = useToast()
+
 
 const store = useAvisStore()
 
@@ -22,6 +26,7 @@ const addAvis = async () => {
 
   if (!formData.title || formData.title.trim() === '' || !formData.site_url || formData.site_url.trim() === '' || !formData.content || formData.content.trim() === '') {
 
+    toast.error('Vous ne pouvez pas créer un avis sans avoir remplir tout les champs !')
     return
 
   }
@@ -35,7 +40,6 @@ const addAvis = async () => {
     site_url: formData.site_url,
 
   })
-
 
 }
 
@@ -118,6 +122,13 @@ const addAvis = async () => {
             <p class="text-sm text-gray-600 mt-2">
               L'URL complète du contenu que vous commentez
             </p>
+          </div>
+          <div v-if="formData.site_url">
+            <iframe
+                :src="formData.site_url"
+                class="w-full h-64 rounded-xl border"
+                frameborder="0"
+            ></iframe>
           </div>
 
           <!-- Votre commentaire -->

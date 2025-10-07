@@ -1,19 +1,72 @@
 <script setup>
-import { reactive } from 'vue'
+import { reactive,ref ,computed} from 'vue'
 import {onMounted} from "vue";
 import {useAvisStore} from "../stores/Avis.js";
 import avisCard from "../components/Avis/avisCard.vue";
 const store = useAvisStore();
 const allAvis = reactive([])
+const searchAvis=ref('es')
+const site_name=ref([])
+const selectedOption=ref('')
+const selected=ref('')
 
 onMounted(async () => {
-  await store.fetchAvis();
+   await store.fetchAvis(
+
+  );
+  // console.log(result)
 })
+
+const search = async () => {
+
+  await store.fetchAvis(
+      {
+
+        search: searchAvis.value,
+      }
+  );
+}
+
+
+const doubleCount = ( async () => {
+
+
+  await store.fetchAvis(
+      {
+
+        order: selectedOption.value ,
+        by_title: selected.value,
+      }
+  );
+})
+
+const titres = store.avisList.map(item => item.site_title)
+const titresUniques = new Set(titres)
+site_name.value = [...titresUniques]
+
+console.log(site_name.value)
+
+
 </script>
 
 <template>
 
+  <div>
+    <select v-model="selectedOption">
+      <option disabled value="">Veuillez sélectionner une option</option>
+      <option value="1">Ordonner par ordre alphabétique</option>
+      <option value="2">Ordonner par ordre désalphabétique</option>
+    </select>
 
+    <select v-model="selected">
+      <option disabled value="">Veuillez sélectionner une option</option>
+      <option :value="name" v-for="name in site_name" > {{ name }} </option>
+
+    </select>
+
+
+    <button @click="doubleCount" >Tester</button>
+  </div>
     <div class="min-h-screen bg-gray-50">
 
       <header class="bg-white border-b border-gray-200 py-4 px-6 lg:px-20 sticky top-0 z-50">
@@ -44,7 +97,9 @@ onMounted(async () => {
 
           <div class="max-w-2xl mx-auto">
             <div class="relative">
-              <input
+              <input v-model="searchAvis"
+                     @keyup.enter="search"
+                     @blur="search"
                   type="text"
                   placeholder="Rechercher un avis..."
                   class="w-full px-6 py-4 pr-12 rounded-xl text-gray-900 focus:outline-none focus:ring-2 focus:ring-white shadow-lg"
