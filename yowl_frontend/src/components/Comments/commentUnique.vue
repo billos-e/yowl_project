@@ -109,9 +109,11 @@ const toggleReplies = () => {
       <div class="flex-1 min-w-0">
         <div class="flex items-start justify-between gap-2 mb-1">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="font-semibold text-gray-900 text-sm sm:text-base">
-              {{ props.comment.user.username }}
-            </span>
+            <router-link :to="{ name: 'ShowUser', params: { id: props.comment.user?.id } }">
+              <span class="font-semibold text-gray-900 text-sm sm:text-base">
+                {{ props.comment.user.username }}
+              </span>
+            </router-link>
             <span class="text-xs text-gray-500">
               {{ new Date(props.comment.created_at).toLocaleDateString('fr-FR', {
               day: 'numeric',
