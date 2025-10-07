@@ -126,7 +126,7 @@ const deleteAvis = async () => {
 
                 <div class="relative">
                   <button
-                      @click="showMenu = !showMenu"
+                      @click="showMenu = !showMenu" v-if="userstore.currentUser.id ===avisUnique.user?.id"
                       class="p-2 hover:bg-purple-50 rounded-full transition"
                       @blur="setTimeout(() => showMenu = false, 200)"
                   >
@@ -136,7 +136,7 @@ const deleteAvis = async () => {
                   </button>
 
                   <div v-if="showMenu" class="absolute right-0 mt-1 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-1 z-10">
-                    <button v-if="userstore.currentUser.id ===avisUnique.user.id"
+                    <button 
                         @click="startEdit"
                         class="w-full px-4 py-2.5 text-left text-sm text-gray-700 hover:bg-gray-100 flex items-center gap-3"
                     >
@@ -146,7 +146,7 @@ const deleteAvis = async () => {
                       <span>Modifier</span>
                     </button>
                     <button
-                        @click="deleteAvis" v-if="userstore.currentUser.id ===avisUnique.user.id"
+                        @click="deleteAvis" 
                         class="w-full px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50 flex items-center gap-3"
                     >
                       <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
