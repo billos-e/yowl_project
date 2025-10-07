@@ -111,35 +111,38 @@ const cancelEdit = () => {
         <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex-shrink-0 ring-2 ring-purple-100"></div>
 
         <div class="flex-1 min-w-0">
-          <div class="flex items-center gap-2 mb-1">
+          <router-link :to="{ name: 'ShowUser', params: { id: avis.user?.id } }"
+            class="flex items-center gap-2 mb-1"
+          >
             <p class="font-bold text-gray-900">{{ avis.user.username }}</p>
             <span class="text-gray-400">·</span>
             <p class="text-sm text-gray-500">Il y a 2h</p>
-          </div>
+          </router-link>
 
-          <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
-            {{ avis.title }}
-          </h3>
-          <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
-            <p>{{ avis.content }}</p>
-         </div>
-          <div v-else class="mb-3">
-                <textarea
-                    v-model="editedContent"
-                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
-                    rows="6"
-                    placeholder="Modifier votre avis..."
-                ></textarea>
-            <div class="flex gap-2 mt-3">
-              <button @click="saveEdit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium text-sm transition">
-                Enregistrer
-              </button>
-              <button @click="cancelEdit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-medium text-sm transition">
-                Annuler
-              </button>
+          <router-link :to="{ name: 'AvisUnique', params: { id: avis?.id } }">
+            <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
+              {{ avis.title }}
+            </h3>
+            <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
+              <p>{{ avis.content }}</p>
             </div>
-          </div>
-
+            <div v-else class="mb-3">
+                  <textarea
+                      v-model="editedContent"
+                      class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none text-base"
+                      rows="6"
+                      placeholder="Modifier votre avis..."
+                  ></textarea>
+              <div class="flex gap-2 mt-3">
+                <button @click="saveEdit" class="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-full font-medium text-sm transition">
+                  Enregistrer
+                </button>
+                <button @click="cancelEdit" class="px-4 py-2 bg-gray-200 hover:bg-gray-300 text-gray-700 rounded-full font-medium text-sm transition">
+                  Annuler
+                </button>
+              </div>
+            </div>
+          </router-link>
 
         </div>
 
