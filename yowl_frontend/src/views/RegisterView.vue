@@ -2,6 +2,9 @@
 import { ref } from 'vue'
 import { useUsersStore } from '../stores/User.js'
 import { useRouter } from 'vue-router'
+import { useToast } from "vue-toastification";
+
+const toast = useToast()
 
 const store = useUsersStore()
 
@@ -27,14 +30,15 @@ const register = async () => {
 
   if (!name.value || !email.value || !password.value || !confirmPassword.value || !birthday.value) {
 
-    alert('Veuillez remplir tous les champs')
+    toast.error('Vous devez remplir tous les champs')
 
     return
   }
 
   if (password.value !== confirmPassword.value) {
 
-    alert('Les mots de passe ne correspondent pas')
+    toast.error('Les mots de passe ne correspondent pas')
+
 
     return
   }
@@ -48,7 +52,8 @@ const register = async () => {
 
   if (age < 13 || age > 35) {
 
-    alert('L’âge doit être compris entre 13 et 35 ans')
+    toast.error("Désolé, la plateforme n'est pas faite pour vous" )
+
 
     return
   }

@@ -1,44 +1,63 @@
 <script setup>
 import { useRoute, useRouter } from 'vue-router';
 import { useUsersStore } from '../stores/User';
-import { onMounted, ref } from 'vue';
+import { useAvisStore } from '../stores/Avis';
+import { useFollowStore } from '../stores/Follow';
+import { onMounted, ref, reactive } from 'vue';
 import avisListforUser from '../components/Avis/avisListforUser.vue'
 import followOrUnfollow from '../components/Follow/followOrUnfollow.vue'
-import { ArrowLeft, MapPin, Calendar, Link as LinkIcon } from 'lucide-vue-next';
+import AppHeader from "../components/Layout/AppHeader.vue";
 
 const store = useUsersStore();
+const avisStore = useAvisStore();
+const followStore = useFollowStore();
 const route = useRoute();
+const router = useRouter();
 const id = route.params.id;
-const router = useRouter()
+
 let username = ref('');
 let email = ref('');
 
+const stats = reactive({
+  posts: 0,
+  followers: 0,
+  following: 0
+});
+// route  protection
+if (!store.currentUser) router.push({ name: 'Login' });
+
+
+const updateUserStats = async () => {
+  try {
+    const userPosts = await avisStore.getAvisByUser(id);
+    const userFollowers = await followStore.followers(id);
+    const userFollowing = await followStore.followings(id);
+
+    stats.posts = userPosts.length;
+    stats.followers = userFollowers.length;
+    stats.following = userFollowing.length;
+
+    console.log('User stats updated:', stats);
+  } catch (error) {
+    console.error('Error loading user stats:', error);
+  }
+};
+
 onMounted(async () => {
-  if (store.currentUser.id === Number(id )) router.push({ name: 'AvisUser' });
+  if (store.currentUser.id === Number(id)) router.push({ name: 'AvisUser' });
+
   const user = await store.getUserById(id);
   username.value = user.username;
   email.value = user.email;
+
+  await updateUserStats();
 });
 </script>
 
 <template>
   <div class="min-h-screen bg-gray-50">
     <!-- Header Navigation -->
-    <header class="bg-white border-b border-gray-200 sticky top-0 z-10">
-      <div class="max-w-5xl mx-auto px-4 py-4 flex items-center gap-8">
-        <router-link
-            to="/"
-            class="flex items-center gap-2 text-gray-600 hover:text-gray-900 transition-colors"
-        >
-          <ArrowLeft :size="20" />
-          <span class="text-sm font-medium">Back</span>
-        </router-link>
-        <div>
-          <h1 class="text-xl font-bold text-gray-900">{{ username }}</h1>
-          <p class="text-sm text-gray-500">Profile</p>
-        </div>
-      </div>
-    </header>
+    <AppHeader activeRoute="ShowUser" />
 
     <!-- Main Content -->
     <main class="max-w-5xl mx-auto px-4 py-8">
@@ -53,14 +72,14 @@ onMounted(async () => {
           <div class="flex justify-between items-start -mt-16 mb-4">
             <div class="relative">
               <div class="w-32 h-32 rounded-full bg-white p-1 shadow-lg">
-                <div class="w-full h-full rounded-full bg-gradient-to-br from-purple-400 to-indigo-500 flex items-center justify-center text-white text-4xl font-bold">
+                <div class="w-full h-full rounded-full bg-purple-400 flex items-center justify-center text-white text-4xl font-bold">
                   {{ username.charAt(0).toUpperCase() }}
                 </div>
               </div>
             </div>
 
             <div class="mt-4">
-              <followOrUnfollow :profileId="id" />
+              <followOrUnfollow :profileId="Number(id)"  @follow="updateUserStats" />
             </div>
           </div>
 
@@ -70,31 +89,31 @@ onMounted(async () => {
               <p class="text-gray-500">{{ email }}</p>
             </div>
 
-
-
             <!-- Stats -->
             <div class="flex gap-6 pt-4 border-t border-gray-100">
-              <div>
-                <span class="font-bold text-gray-900">42</span>
-                <span class="text-gray-600 ml-1">Posts</span>
+              <div class="cursor-default hover:bg-gray-50 px-3 py-2 rounded-lg transition">
+                <span class="font-bold text-gray-900">{{ stats.posts }}</span>
+                <span class="text-gray-600 ml-1">{{ stats.posts > 1 ? 'Posts' : 'Post' }}</span>
               </div>
-              <div>
-                <span class="font-bold text-gray-900">1.2K</span>
-                <span class="text-gray-600 ml-1">Followers</span>
+              <div class="cursor-default hover:bg-gray-50 px-3 py-2 rounded-lg transition">
+                <span class="font-bold text-gray-900">{{ stats.followers }}</span>
+                <span class="text-gray-600 ml-1">Abonné{{ stats.followers > 1 ? 's' : '' }}</span>
               </div>
-              <div>
-                <span class="font-bold text-gray-900">328</span>
-                <span class="text-gray-600 ml-1">Following</span>
+              <div class="cursor-default hover:bg-gray-50 px-3 py-2 rounded-lg transition">
+                <span class="font-bold text-gray-900">{{ stats.following }}</span>
+                <span class="text-gray-600 ml-1">Suivi{{ stats.following > 1 ? 's' : '' }}</span>
               </div>
             </div>
           </div>
         </div>
       </div>
 
-
-
-
+      <!-- Posts Section -->
       <div class="space-y-4">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-xl font-bold text-gray-900">Publications</h3>
+          <span class="text-sm text-gray-500">{{ stats.posts }} avis</span>
+        </div>
         <avisListforUser :id="id" />
       </div>
     </main>

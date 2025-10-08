@@ -1,30 +1,47 @@
 <script setup>
+
 import { ref } from 'vue'
+
 import { useUsersStore } from '../stores/User.js'
+
 import { useRouter } from 'vue-router';
 
+import { useToast} from "vue-toastification";
+
+const toast = useToast();
+
 const store = useUsersStore()
+
 const router = useRouter();
 
 const email = ref('')
+
 const password = ref('')
 
 const login = async () => {
+
   if (!email.value || !password.value) {
-    alert('Veuillez remplir tous les champs')
+
+    toast.error('Veuillez remplir tous les champs')
+
     return
+
   }
-//  alert('test')
+
   await store.doLogin({
+
     email: email.value,
+
     password: password.value
+
   })
   
-  // console.log(store.currentUser);
-  store.currentUser.is_admin == 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AllAvis' });
+  store.currentUser.is_admin === 1 ? router.push({ name: 'Admin' }) : router.push({ name: 'AllAvis' });
 }
  if(store.currentUser) {
+
     router.push({ name: 'AllAvis' });
+
   }
 
 </script>
@@ -33,7 +50,7 @@ const login = async () => {
 
   <div class="min-h-screen flex flex-col lg:flex-row">
     <div class="w-full lg:w-1/2 bg-gradient-to-br from-purple-500 to-purple-700 flex flex-col justify-center items-start px-6 sm:px-10 md:px-16 lg:px-20 py-12 lg:py-0 text-white relative overflow-hidden">
-      <!-- Cercles décoratifs -->
+      <!-- Cercles-->
       <div class="absolute top-10 left-10 lg:top-20 lg:left-20 w-20 h-20 lg:w-32 lg:h-32 bg-white opacity-10 rounded-full"></div>
       <div class="absolute bottom-20 left-20 lg:bottom-40 lg:left-40 w-32 h-32 lg:w-48 lg:h-48 bg-white opacity-10 rounded-full"></div>
       <div class="absolute bottom-10 right-10 lg:bottom-20 lg:right-20 w-24 h-24 lg:w-40 lg:h-40 bg-white opacity-10 rounded-full"></div>

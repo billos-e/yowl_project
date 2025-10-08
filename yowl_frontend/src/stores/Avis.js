@@ -31,6 +31,7 @@ export const useAvisStore = defineStore("avis", {
             }
         },
 
+
         async createAvis(payload) {
             this.loading = true;
             try {
@@ -60,7 +61,7 @@ export const useAvisStore = defineStore("avis", {
                 await this.fetchAvis()
                 const toast=useToast();
                 if (!res.data.parent_id) {
-                    toast.success("Votre avis a été mis à jour avec succès 💖")
+                    toast.success("Votre avis a été mis à jour avec succès ")
 
                 }
                 return res.data
@@ -79,7 +80,7 @@ export const useAvisStore = defineStore("avis", {
               const res=  await api.delete(`/avis/${id}`)
                 const toast=useToast();
                 if (res.data.message) {
-                    toast.success("Votre avis a été supprimé ✅, vous pouvez toujours en poster un nouveau !")
+                    toast.success("Votre avis a été supprimé , vous pouvez toujours en poster un nouveau !")
 
                 }
                 await this.fetchAvis()
@@ -150,6 +151,18 @@ export const useAvisStore = defineStore("avis", {
                 this.loading = false
             }
 
-        }
+        },
+        async fetchAllVotes() {
+            this.loading = true;
+            try {
+                const res = await api.get(`/allVotes`);
+                return res.data
+
+            } catch (err) {
+                this.error = err.response?.data?.message || err.message;
+            } finally {
+                this.loading = false;
+            }
+        },
     }
 })

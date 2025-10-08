@@ -135,7 +135,11 @@ const cancelEdit = () => {
   <article class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow duration-200">
     <div class="p-6">
       <div class="flex items-start gap-3 mb-4">
-        <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-blue-500 rounded-full flex-shrink-0 ring-2 ring-purple-100"></div>
+        <div class="w-14 h-14  bg-purple-500 rounded-full flex items-center justify-center ring-2 ring-purple-100">
+                  <span class="text-white font-semibold text-lg">
+                    {{ avis.user.username.charAt(0).toUpperCase()   }}
+                  </span>
+        </div>
 
         <div class="flex-1 min-w-0">
           <router-link :to="{ name: 'ShowUser', params: { id: avis.user?.id } }"
@@ -150,8 +154,8 @@ const cancelEdit = () => {
             <h3 class="font-bold text-lg text-gray-900 mb-2 text-balance leading-snug break-words ">
               {{ avis.title }}
             </h3>
-          </router-link>
-            <div v-if="!editing" class="text-gray-900 text-base leading-relaxed mb-3 ">
+
+            <div v-if="!editing" class="line-clamp-2 text-gray-900 text-base leading-relaxed mb-3 ">
               <p>{{ avis.content }}</p>
             </div>
 
@@ -172,11 +176,11 @@ const cancelEdit = () => {
               </div>
             </div>
 
-
+          </router-link>
         </div>
 
 
-        <div class="flex items-center gap-1 flex-shrink-0" v-if="userstore.currentUser.id === avis.user.id">
+   <!--     <div class="flex items-center gap-1 flex-shrink-0" v-if="userstore.currentUser?.id === avis.user?.id">
           <button
               @click="handleEdit"
               class="w-9 h-9 hover:bg-gray-100 rounded-lg flex items-center justify-center transition text-gray-500 hover:text-gray-900"
@@ -195,7 +199,7 @@ const cancelEdit = () => {
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
             </svg>
           </button>
-        </div>
+        </div>-->
       </div>
 
       <a
@@ -240,6 +244,7 @@ const cancelEdit = () => {
           </p>
         </div>
       </a>
+
 
       <div class="flex items-center gap-2 pt-3 border-t border-gray-100">
         <button

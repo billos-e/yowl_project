@@ -1,6 +1,8 @@
 <script setup>
 import { reactive, ref, watch, computed } from 'vue';
 import { useUsersStore } from '../stores/User';
+import AppHeader from "../components/Layout/AppHeader.vue";
+
 
 const store = useUsersStore()
 const show = ref('infos');
@@ -71,6 +73,7 @@ watch(
 </script>
 
 <template>
+  <AppHeader activeRoute="EditUser" />
   <div class="min-h-screen bg-gray-50">
     <div class="bg-gradient-to-r from-purple-600 to-blue-600 pt-16 pb-32">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">

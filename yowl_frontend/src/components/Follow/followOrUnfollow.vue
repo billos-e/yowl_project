@@ -6,6 +6,8 @@ const props = defineProps({
   profileId: Number
 })
 
+const emit = defineEmits(['follow'])
+
 const followStore = useFollowStore()
 const isFollowing = ref(false)
 
@@ -16,11 +18,16 @@ onMounted(async () => {
 const toggleFollow = async () => {
   if (isFollowing.value) {
     await followStore.unfollowUser(props.profileId)
+
     isFollowing.value = false
+    emit("follow")
   } else {
     await followStore.followUser(props.profileId)
     isFollowing.value = true
+    emit("follow")
   }
+
+
 }
 </script>
 

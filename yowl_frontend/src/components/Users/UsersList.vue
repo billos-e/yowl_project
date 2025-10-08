@@ -13,8 +13,11 @@ const deleteUser = (id) => {
     store.fetchAllUsers();
 }
 
-const toAdmin = (id, admin = 1) => {
+const toAdmin = async (id, admin = 1) => {
     store.makeAdmin(id, admin)
+    await store.fetchAllUsers();
+    users.value = store.users
+
 }
 
 onMounted(()=>{
@@ -140,7 +143,7 @@ watch(
                                 </span>
             </td>
             <td class="px-6 py-4 whitespace-nowrap text-right text-sm">
-              <div class="flex items-center justify-end gap-2">
+              <div v-if="user.is_admin === 0" class="flex items-center justify-end gap-2">
                 <!-- Changer le rôle -->
                 <button
                     v-if="user.is_admin === 0"
@@ -165,7 +168,7 @@ watch(
 
                 <!-- Supprimer -->
                 <button
-                    @click="confirmDelete(user)"
+                    @click="deleteUser(user.id)"
                     class="px-3 py-1.5 text-xs font-medium text-red-600 hover:bg-red-50 rounded-lg transition"
                     title="Supprimer"
                 >

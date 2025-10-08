@@ -70,6 +70,12 @@ class VoteController extends Controller
         ]);
     }
 
+    public function getAllVotes (){
+
+        return  Vote::all()->count();
+
+    }
+
     public function getVoteByUser(User $user)
     {
 
