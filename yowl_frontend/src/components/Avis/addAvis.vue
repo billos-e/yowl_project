@@ -1,6 +1,6 @@
 <script setup>
 
-import { ArrowLeft, Link2, FileText, Send } from 'lucide-vue-next';
+import { Link2, FileText, Send } from 'lucide-vue-next';
 import { useRouter } from 'vue-router';
 
 import {reactive} from "vue";

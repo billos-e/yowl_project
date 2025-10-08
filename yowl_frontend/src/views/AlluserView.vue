@@ -87,12 +87,10 @@ onMounted(() => {
 
                     <div class="flex items-center gap-2">
                       <h3 class="font-medium text-gray-900 truncate">
-                        {{ user.name || user.username }}
+                        {{ user.username }}
                       </h3>
                     </div>
-                    <p class="text-sm text-gray-600 truncate">
-                      {{ user.email }}
-                    </p>
+
                   </router-link>
                 </div>
               </div>
