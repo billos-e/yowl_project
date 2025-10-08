@@ -39,7 +39,7 @@ export const useAvisStore = defineStore("avis", {
                 await this.fetchAvis();
                 const toast=useToast();
                 if (!res.data.parent_id) {
-                    toast.success("🎉 Votre avis a été publié ! Merci de contribuer à la communauté")
+                    toast.success("Votre avis a été publié ! Merci de contribuer à la communauté")
                 }
 
                 return res.data;
