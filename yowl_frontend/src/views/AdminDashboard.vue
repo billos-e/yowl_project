@@ -1,11 +1,14 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { useUsersStore } from '../stores/User';
+import { useAvisStore } from '../stores/Avis';
 import UsersList from "../components/Users/UsersList.vue"
-import { reactive, ref, watch } from 'vue';
+import AppHeader from "../components/Layout/AppHeader.vue";
+import { reactive, ref, watch, onMounted } from 'vue';
 
 const router = useRouter();
 const store = useUsersStore();
+const avisStore = useAvisStore();
 const show = ref(null);
 const sidebarOpen = ref(false);
 
@@ -13,12 +16,39 @@ if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' });
 
 let admin = reactive({});
 
+const adminStats = reactive({
+  totalUsers: 0,
+  totalAvis: 0,
+  totalSites: 0,
+  totalLikes: 0
+});
+
+
 const showList = () => {
   show.value = 'userList';
 }
 
 const hideList = () => {
   show.value = null;
+}
+
+const updateAdminStats = async () => {
+  await store.fetchAllUsers();
+  adminStats.totalUsers = store.users?.length || 0;
+
+  await avisStore.fetchAvis();
+  const avisList = avisStore.avisList || [];
+  adminStats.totalAvis = avisList.length;
+
+  const titres = avisStore.avisList.map(item => item.site_title)
+  const titresUniques = new Set(titres)
+  const site_name = [...titresUniques]
+
+  adminStats.totalSites = site_name.length
+
+  adminStats.totalLikes = await avisStore.fetchAllVotes()
+
+  console.log('Admin stats updated:', adminStats);
 }
 
 watch(
@@ -29,10 +59,14 @@ watch(
     { immediate: true },
 )
 
-store.fetchAllUsers();
+onMounted(async () => {
+  await updateAdminStats();
+});
 </script>
 
 <template>
+  <AppHeader activeRoute="Admin" />
+
   <div class="min-h-screen bg-gray-50 flex">
     <!-- Mobile overlay -->
     <div
@@ -83,14 +117,15 @@ store.fetchAllUsers();
             <span>Dashboard</span>
           </router-link>
 
-          <button
+          <router-link
+              :to="{ name: 'AllAvis' }"
               class="w-full flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition font-medium"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
             </svg>
             <span>Tous les avis</span>
-          </button>
+          </router-link>
 
           <button
               @click="showList"
@@ -158,7 +193,7 @@ store.fetchAllUsers();
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-600 mb-1">Utilisateurs</p>
-                  <p class="text-3xl font-bold text-gray-900">{{ store.usersList?.length || 0 }}</p>
+                  <p class="text-3xl font-bold text-gray-900">{{ adminStats.totalUsers }}</p>
                 </div>
                 <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
                   <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -172,7 +207,7 @@ store.fetchAllUsers();
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-600 mb-1">Avis publiés</p>
-                  <p class="text-3xl font-bold text-gray-900">-</p>
+                  <p class="text-3xl font-bold text-gray-900">{{ adminStats.totalAvis }}</p>
                 </div>
                 <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                   <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,12 +220,12 @@ store.fetchAllUsers();
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-sm font-medium text-gray-600 mb-1">Avis validés</p>
-                  <p class="text-3xl font-bold text-gray-900">-</p>
+                  <p class="text-sm font-medium text-gray-600 mb-1">Sites évalués</p>
+                  <p class="text-3xl font-bold text-gray-900">{{ adminStats.totalSites }}</p>
                 </div>
                 <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
                   <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
                   </svg>
                 </div>
               </div>
@@ -199,13 +234,15 @@ store.fetchAllUsers();
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
               <div class="flex items-center justify-between">
                 <div>
-                  <p class="text-sm font-medium text-gray-600 mb-1">En attente</p>
-                  <p class="text-3xl font-bold text-gray-900">-</p>
+                  <p class="text-sm font-medium text-gray-600 mb-1">Nombre de réactions</p>
+                  <p class="text-3xl font-bold text-gray-900">{{ adminStats.totalLikes }}</p>
                 </div>
                 <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-6 h-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+
+                  <svg class="w-6 h-6 text-orange-600 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9h.01M8.99 9H9m12 3a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6.6 13a5.5 5.5 0 0 0 10.81 0H6.6Z"/>
                   </svg>
+
                 </div>
               </div>
             </div>

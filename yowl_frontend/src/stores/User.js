@@ -57,6 +57,9 @@ export const useUsersStore = defineStore('board', {
                 const toast = useToast();
                 toast.success(`Salut ${response.user.username} ! Vous êtes connecté.`)
                 console.log(response.message);
+            }else{
+                const toast = useToast();
+                toast.error('Oups, Informations incorrectes')
             }
         },
         
@@ -125,7 +128,7 @@ export const useUsersStore = defineStore('board', {
 
         async makeAdmin(id, isAdmin ) {
 
-            if (this.currentUser.id == id) {
+            if (this.currentUser.id === id) {
                 console.log('User is not allowed to change itself role');
                 return false;
             }

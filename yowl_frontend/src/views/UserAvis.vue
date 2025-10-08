@@ -1,60 +1,97 @@
 <script setup>
 import { useRouter } from 'vue-router';
 import { useUsersStore } from '../stores/User';
-import { onMounted, reactive, watch, ref } from 'vue';
+import { useAvisStore } from '../stores/Avis';
+import { useFollowStore } from '../stores/Follow';
+import { onMounted, reactive, watch, ref, computed } from 'vue';
 import AvisListforUser from "../components/Avis/avisListforUser.vue";
+import FollowersList from "../components/Follow/follower.vue";
+import FollowingsList from "../components/Follow/followings.vue";
+import FollowOrUnfollow from "../components/Follow/followOrUnfollow.vue";
+import AppHeader from "../components/Layout/AppHeader.vue";
 
 const store = useUsersStore();
+const avisStore = useAvisStore();
+const followStore = useFollowStore();
 const router = useRouter();
 const sidebarOpen = ref(false);
+const activeView = ref('posts'); // 'posts', 'followers', 'following', 'users'
+
+const updateUserInfos = async () => {
+  if (!store.currentUser?.id) return;
+
+  const id = store.currentUser.id;
+  const ownPostsList = await avisStore.getAvisByUser(id);
+  const ownFollower = await followStore.followers(id);
+  const ownFollowing = await followStore.followings(id);
+
+  stats.followers = ownFollower.length
+  stats.following = ownFollowing.length
+  stats.posts = ownPostsList.length
+
+  console.log('Stats updated:', stats);
+}
+
+onMounted(() => {
+  updateUserInfos();
+});
 
 let user = reactive({});
 const stats = reactive({
-  posts: 24,
-  likes: 156,
-  followers: 89
+  posts: 0,
+  following: 0,
+  followers: 0
 });
+
+const loadingUsers = ref(false);
 
 watch(
     () => store.currentUser,
     (newData) => {
       user = {...newData}
+      if (newData?.id) {
+        updateUserInfos();
+      }
     },
     { immediate: true },
 )
 
-if (!store.currentUser) router.push({ name: 'Login' });
-
 const addAvis = () => {
   router.push({ name: 'AddAvis' });
 }
+
+if (!store.currentUser) router.push({ name: 'Login' });
+
+
+const setActiveView = (view) => {
+  activeView.value = view;
+  sidebarOpen.value = false;
+}
+
+const allUsers = computed(() => {
+  const usersList = store.usersList || [];
+  console.log('All users from store:', usersList); // Debug
+  console.log('Current user ID:', store.currentUser?.id); // Debug
+  return usersList.filter(u => u.id !== store.currentUser?.id);
+});
+
+// Charger tous les utilisateurs
+onMounted(async () => {
+  await updateUserInfos();
+  loadingUsers.value = true;
+  try {
+    await store.fetchAllUsers();
+    console.log('Users loaded:', store.usersList); // Debug
+  } catch (error) {
+    console.error('Error loading users:', error);
+  } finally {
+    loadingUsers.value = false;
+  }
+});
 </script>
 
 <template>
-  <header class="bg-white border-b border-gray-200 py-4 px-6 lg:px-20 sticky top-0 z-40">
-    <nav class="flex items-center justify-between">
-      <div class="text-2xl font-bold text-purple-600">YOWL</div>
-
-      <div class="hidden md:flex items-center gap-8">
-        <router-link to="/" class="text-gray-700 hover:text-purple-600 font-medium transition">
-          Home
-        </router-link>
-        <router-link :to="{ name: 'AllAvis' }" class="text-gray-700 hover:text-purple-600 font-medium transition">
-          Tous les avis
-        </router-link>
-        <router-link :to="{name : 'AvisUser'}" class="text-purple-600 font-semibold border-b-2 border-purple-600 pb-1">
-          Espace personnel
-        </router-link>
-      </div>
-
-      <button @click="addAvis" class="bg-purple-600 hover:bg-purple-700 text-white px-6 py-2.5 rounded-lg font-medium flex items-center gap-2 transition shadow-sm hover:shadow-md">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
-        </svg>
-        <span>Laisser un avis</span>
-      </button>
-    </nav>
-  </header>
+  <AppHeader activeRoute="AvisUser" />
 
   <div class="min-h-screen bg-gray-50 flex">
     <div
@@ -85,15 +122,48 @@ const addAvis = () => {
         </div>
 
         <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
-          <router-link
-              :to="{name : 'AvisUser'}"
-              class="flex items-center gap-3 px-4 py-3 text-purple-600 bg-purple-50 rounded-lg transition group font-medium"
+          <button
+              @click="setActiveView('posts')"
+              :class="[
+                'w-full flex items-center gap-3 px-4 py-3 rounded-lg transition group font-medium',
+                activeView === 'posts' ? 'text-purple-600 bg-purple-50' : 'text-gray-700 hover:bg-gray-100'
+              ]"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path>
             </svg>
-            <span>Mon espace personnel</span>
-          </router-link>
+            <span>Mes publications</span>
+          </button>
+
+          <button
+              @click="setActiveView('followers')"
+              :class="[
+                'w-full flex items-center gap-3 px-4 py-3 rounded-lg transition group font-medium',
+                activeView === 'followers' ? 'text-purple-600 bg-purple-50' : 'text-gray-700 hover:bg-gray-100'
+              ]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+            </svg>
+            <span>Mes abonnés</span>
+            <span class="ml-auto text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{{ stats.followers }}</span>
+          </button>
+
+          <button
+              @click="setActiveView('following')"
+              :class="[
+                'w-full flex items-center gap-3 px-4 py-3 rounded-lg transition group font-medium',
+                activeView === 'following' ? 'text-purple-600 bg-purple-50' : 'text-gray-700 hover:bg-gray-100'
+              ]"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+            <span>Mes abonnements</span>
+            <span class="ml-auto text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">{{ stats.following }}</span>
+          </button>
+
+          <div class="border-t border-gray-200 my-2"></div>
 
           <router-link
               :to="{name : 'EditUser'}"
@@ -147,11 +217,13 @@ const addAvis = () => {
       </header>
 
       <div class="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
-        <div class="mb-8">
+        <!-- En-tête avec statistiques -->
+        <div v-if="activeView === 'posts'" class="mb-8">
           <h1 class="text-3xl font-bold text-gray-900 mb-6">Mon Espace Personnel</h1>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+            <!-- Posts -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition cursor-pointer" @click="setActiveView('posts')">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-600 mb-1">Posts</p>
@@ -165,21 +237,8 @@ const addAvis = () => {
               </div>
             </div>
 
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
-              <div class="flex items-center justify-between">
-                <div>
-                  <p class="text-sm font-medium text-gray-600 mb-1">Likes reçus</p>
-                  <p class="text-3xl font-bold text-gray-900">{{ stats.likes }}</p>
-                </div>
-                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.017c-.163 0-.326-.02-.485-.06L7 20m7-10V5a2 2 0 00-2-2h-.095c-.5 0-.905.405-.905.905 0 .714-.211 1.412-.608 2.006L7 11v9m7-10h-2M7 20H5a2 2 0 01-2-2v-6a2 2 0 012-2h2.5"></path>
-                  </svg>
-                </div>
-              </div>
-            </div>
-
-            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
+            <!-- Abonnés (Followers) -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition cursor-pointer" @click="setActiveView('followers')">
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-sm font-medium text-gray-600 mb-1">Abonnés</p>
@@ -192,10 +251,26 @@ const addAvis = () => {
                 </div>
               </div>
             </div>
+
+            <!-- Suivis (Following) -->
+            <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition cursor-pointer" @click="setActiveView('following')">
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-sm font-medium text-gray-600 mb-1">Suivis</p>
+                  <p class="text-3xl font-bold text-gray-900">{{ stats.following }}</p>
+                </div>
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                  <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                  </svg>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <section>
+        <!-- Vue: Mes Publications -->
+        <section v-if="activeView === 'posts'">
           <div class="flex items-center justify-between mb-6">
             <h2 class="text-2xl font-bold text-gray-900">Mes Publications</h2>
             <button @click="addAvis" class="text-purple-600 hover:text-purple-700 font-medium flex items-center gap-2 transition">
@@ -205,8 +280,76 @@ const addAvis = () => {
               <span>Nouveau post</span>
             </button>
           </div>
-
           <AvisListforUser :id="user.id" />
+        </section>
+
+        <!-- Vue: Mes Abonnés -->
+        <section v-if="activeView === 'followers'">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnés</h2>
+            <p class="text-gray-600">{{ stats.followers }} personne(s) vous suit</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <FollowersList :profileId="user.id" />
+          </div>
+        </section>
+
+        <!-- Vue: Mes Abonnements -->
+        <section v-if="activeView === 'following'">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnements</h2>
+            <p class="text-gray-600">Vous suivez {{ stats.following }} personne(s)</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <FollowingsList :profileId="user.id" />
+          </div>
+        </section>
+
+        <!-- Vue: Découvrir des utilisateurs -->
+        <section v-if="activeView === 'users'">
+          <div class="mb-6">
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">Découvrir des utilisateurs</h2>
+            <p class="text-gray-600">Trouvez et suivez d'autres membres de la communauté</p>
+          </div>
+          <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div class="space-y-3">
+              <!-- Loading -->
+              <div v-if="loadingUsers" class="text-center py-8">
+                <div class="animate-spin rounded-full h-8 w-8 border-b-2 border-purple-600 mx-auto"></div>
+                <p class="text-gray-500 mt-3 text-sm">Chargement des utilisateurs...</p>
+              </div>
+
+              <!-- Empty state -->
+              <div v-else-if="allUsers.length === 0" class="text-center py-12">
+                <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <p class="text-gray-500 font-medium">Aucun utilisateur trouvé</p>
+                <p class="text-gray-400 text-sm mt-1">Total users: {{ store.usersList?.length || 0 }}</p>
+              </div>
+
+              <!-- Users list -->
+              <div
+                  v-else
+                  v-for="u in allUsers"
+                  :key="u.id"
+                  class="flex items-center justify-between p-4 bg-gray-50 hover:bg-gray-100 rounded-lg transition"
+              >
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full flex items-center justify-center ring-2 ring-purple-100">
+                    <span class="text-white font-semibold">
+                      {{ u.username?.charAt(0).toUpperCase() || 'U' }}
+                    </span>
+                  </div>
+                  <div>
+                    <p class="font-semibold text-gray-900">{{ u.username }}</p>
+                    <p class="text-sm text-gray-500">{{ u.email }}</p>
+                  </div>
+                </div>
+                <FollowOrUnfollow :profileId="u.id" />
+              </div>
+            </div>
+          </div>
         </section>
       </div>
     </main>

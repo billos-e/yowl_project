@@ -28,6 +28,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/avis/{avis}/vote', [VoteController::class, 'store']);
     Route::get('/user/{user}', [AvisController::class, 'getAvisByUser']);
     Route::get('/userVote/{user}', [VoteController::class, 'getVoteByUser']);
+    Route::get('/allVotes',[VoteController::class, 'getAllVotes'] );
+
+
 
     Route::post('/users/{id}/follow', [FollowController::class, 'follow']);
     Route::delete('/users/{id}/unfollow', [FollowController::class, 'unfollow']);

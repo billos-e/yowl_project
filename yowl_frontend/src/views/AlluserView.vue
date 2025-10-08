@@ -4,6 +4,8 @@ import { useUsersStore } from '../stores/User';
 import followOrUnfollow from '../components/Follow/followOrUnfollow.vue'
 import { Search, Users } from 'lucide-vue-next';
 import { useRouter } from 'vue-router';
+import AppHeader from "../components/Layout/AppHeader.vue";
+
 
 const store = useUsersStore();
 const users = ref([]);
@@ -36,6 +38,7 @@ onMounted(() => {
 </script>
 
 <template>
+  <AppHeader activeRoute="AllUser" />
   <div class="min-h-screen bg-gray-50">
     <div class="bg-gradient-to-r bg-purple-600  pt-16 pb-32">
       <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
