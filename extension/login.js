@@ -2,13 +2,16 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const postForm = document.getElementById('post-form');
     const logoutBtn = document.getElementById('logout-btn');
+    const url = 'http://127.0.0.1/api';
     
     const token = localStorage.getItem('token');
     if (token) {
         loginForm.style.display = 'none';
+        logoutBtn.style.display = 'block';
         postForm.style.display = 'block';
     } else {
         loginForm.style.display = 'block';
+        logoutBtn.style.display = 'none';
         postForm.style.display = 'none';
     }
 
@@ -18,7 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const password = document.getElementById('password').value;
         
         try {
-            const response = await fetch('http://127.0.0.1:8000/api/login', {
+            const response = await fetch(`${url}/login`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -29,15 +32,22 @@ document.addEventListener('DOMContentLoaded', () => {
                 })
             });
 
+            const data = await response.json();
             if (response.ok) {
-                const data = await response.json();
-                console.log(data);
                 
                 localStorage.setItem("token", data.token)
+                console.log(data.message);
+
                 loginForm.style.display = 'none';
-                document.getElementById('post-form').style.display = 'block';
+                logoutBtn.style.display = 'block';
+                postForm.style.display = 'block';
+
+                console.log(`Utilisateur ${data.user.username} est dans la place !!`);
+                
 
             } else {
+                console.log(`serveur: ${data.message}`);
+                            
                 alert('Email ou mot de passe incorrect.');
             }
         } catch (error) {
@@ -55,11 +65,12 @@ document.addEventListener('DOMContentLoaded', () => {
             let currentUrl = tabs[0].url;
 
             const token = localStorage.getItem('token');
-
+            console.log("C'est parti !!");
+            
             if (token) {
                 try {
                     /* const response = await */ 
-                    fetch('http://127.0.0.1:8000/api/avis', {
+                    fetch(`${url}/avis`, {
                         method: 'POST',
                         headers: {
                             'Content-Type': 'application/json',
@@ -73,20 +84,20 @@ document.addEventListener('DOMContentLoaded', () => {
                             "content": content,
                             "site_url": currentUrl
                         })
-                    }).then(response => {
-
-                        console.log(response);
+                    }).then(async response => {
                         
                         if (response.ok) {
                             alert('Post publié avec succès !');
+                            console.log('post créé');
                             // window.close(); // Ferme le popup après la publication
-                            return response.json()
+                        
                         } else {
+                            const data = await response.json()
+                            console.log(`serveur: ${data.message}`);
+                            
                             alert('Erreur lors de la publication.');
                         }
-                    }).then(result => {
-                        console.log(result);
-                        
+
                     })
 
                 } catch (error) {
@@ -98,12 +109,43 @@ document.addEventListener('DOMContentLoaded', () => {
 
     });
 
-    logoutBtn.addEventListener('click', () => {
+    logoutBtn.addEventListener('click', async (e) => {
+        e.preventDefault();
+        // envoyer requete
+        try {
+            const response = await fetch(`${url}/logout`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json',
+                    'Access-Control-Allow-Credentials': true,
+                    'Access-Control-Allow-Origin': '*',
+                    'Authorization': `Bearer ${token}`
+                }
+            });
 
-        localStorage.removeItem('token');
+            if (response.ok) {
+                localStorage.removeItem('token');
+
+                loginForm.style.display = 'block';
+                postForm.style.display = 'none';
+                logoutBtn.style.display = 'none';
+
+                console.log('Il nous a laissé');
+                
+            } else {
+                
+                alert('Echec lors de la deconnexion.');
+            }
+            
+            const data = await response.json()
+            console.log(`serveur: ${data.message}`);
+
+        } catch (error) {
+            console.error('Erreur de connexion:', error);
+            alert('Echec lors de la deconnexion.');
+        }
         
-        document.getElementById('login-form').style.display = 'block';
-        document.getElementById('post-form').style.display = 'none';
     });
 
 });
