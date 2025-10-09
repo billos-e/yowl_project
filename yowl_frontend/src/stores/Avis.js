@@ -166,5 +166,7 @@ export const useAvisStore = defineStore("avis", {
                 this.loading = false;
             }
         },
-    }
+    },
+
+    persist: true,
 })
