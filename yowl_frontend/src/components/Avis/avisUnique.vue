@@ -264,6 +264,8 @@ const deleteAvis = async () => {
               :depth="0"
               @comment_created="handleCreateComment"
               @comment_deleted="handleDeleteComment"
+              @comment_updated="handleCreateComment"
+
           />
         </div>
 

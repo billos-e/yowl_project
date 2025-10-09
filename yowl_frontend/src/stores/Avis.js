@@ -46,7 +46,9 @@ export const useAvisStore = defineStore("avis", {
             } catch (err) {
                 this.error = err.response?.data?.message || err.message;
                 const toast=useToast();
-                toast.error("Oups… Impossible de publier l’avis. Essayez à nouveau ")
+
+                toast.error("Oups… Impossible de publier. Essayez à nouveau ")
+
                 throw err;
             } finally {
                 this.loading = false;

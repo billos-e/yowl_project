@@ -2,8 +2,12 @@
 import { reactive, ref, watch } from 'vue';
 import { useUsersStore } from '../stores/User';
 import AppHeader from "../components/Layout/AppHeader.vue";
+import { useToast } from "vue-toastification";
+import { useRouter } from 'vue-router';
 
 
+const router = useRouter();
+const toast=useToast();
 const store = useUsersStore()
 const show = ref('infos');
 const infos = reactive({
@@ -44,18 +48,22 @@ const update = () => {
   if (infos.email.trim() !== store.currentUser.email) data.email = infos.email.trim();
 
   store.changeInfos(store.currentUser.id, data)
+  toast.success("Vos coordonnées ont été changés")
 }
 
 const updatePass = () => {
-  if(passwords.old.trim() === '' || passwords.new.trim() === '' || passwords.confirm.trim() === '') return console.log('Les infos ne sont pas valide');
+  if(passwords.old.trim() === '' || passwords.new.trim() === '' || passwords.confirm.trim() === '') return toast.error('Les infos ne sont pas valide');
 
-  if (passwords.new !== passwords.confirm) return console.log('Vos nouveaux mot de passe doivent être identique');
-  if (passwords.old === passwords.new) return console.log('Votre mot de passe doit être différent du dernier');
+  if (passwords.new !== passwords.confirm) return toast.error('Vos nouveaux mot de passe doivent être identique');
+  if (passwords.old === passwords.new) return toast.error('Votre mot de passe doit être différent du dernier');
 
   store.updatePassword(store.currentUser.id, {
     password: passwords.old,
     newpassword: passwords.new
   })
+  toast.success("Votre mot de passe a été changé avec succès")
+  router.push({ name: 'home' })
+
 }
 
 watch(

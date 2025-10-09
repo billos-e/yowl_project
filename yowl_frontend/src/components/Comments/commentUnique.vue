@@ -70,10 +70,10 @@ const saveEdit = async () => {
   const updated = await store.updateAvis(props.comment.id, {
     content: editedContent.value
   });
-  if (updated) {
+
     emit("comment_updated", updated)
     editMode.value = false;
-  }
+
 }
 
 const deleteComment = async () => {
