@@ -10,10 +10,11 @@ YOWL est une plateforme web qui permet aux utilisateurs de réagir, discuter et 
 
 <!-- Badges -->
 <p align="center">
-  <img src="images/Laravel.png" alt="Laravel" width="20">
-  <img src="images/Vue.js.png" alt="vuejs" width="20">
-  <img src="images/Tailwind CSS.png" alt="tailwind" width="20">
-  <img src="images/MySQL.png" alt="mysql" width="20">
+<img src="https://logo.svgcdn.com/d/laravel-original-wordmark.png" alt="Laravel" width="20">
+<img src="https://upload.wikimedia.org/wikipedia/commons/0/0f/Vue.js_Logo_2.svg" alt="Vue.js" width="20">
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/60/Tailwind_CSS_Logo.svg" alt="Tailwind CSS" width="20">
+<img src="https://upload.wikimedia.org/wikipedia/commons/8/87/MySQL_textlogo.svg" alt="MySQL" width="20">
+
 </p>
 
 ---
