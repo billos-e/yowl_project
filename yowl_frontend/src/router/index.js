@@ -10,6 +10,7 @@ import UserAvis from '../views/UserAvis.vue';
 import EditInfos from '../views/EditInfos.vue';
 import UserDetails from '../views/UserDetails.vue';
 import AlluserView from '../views/AlluserView.vue';
+import NotFoundView from '../views/NotFoundView.vue';
 
 const routes = [
     {
@@ -77,6 +78,16 @@ const routes = [
         name: 'AllUser',
         component: AlluserView,
     },
+
+    {
+        path: '/404',
+        name: 'NotFound',
+        component: NotFoundView,
+    },
+    {
+        path: "/:catchAll(.*)",
+        redirect: '/404',
+    }
 ];
 
 const router = createRouter({

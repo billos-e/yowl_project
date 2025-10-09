@@ -64,7 +64,7 @@ onMounted(async () => {
       <!-- Profile Card -->
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-6">
         <!-- Cover Image -->
-        <div class="h-48 bg-gradient-to-r from-purple-500 via-purple-600 to-indigo-600"></div>
+        <div class="h-48 bg-gradient-to-r bg-purple-500 "></div>
 
         <!-- Profile Info -->
         <div class="px-6 pb-6">
@@ -72,7 +72,7 @@ onMounted(async () => {
           <div class="flex justify-between items-start -mt-16 mb-4">
             <div class="relative">
               <div class="w-32 h-32 rounded-full bg-white p-1 shadow-lg">
-                <div class="w-full h-full rounded-full bg-purple-400 flex items-center justify-center text-white text-4xl font-bold">
+                <div class="w-full h-full rounded-full bg-purple-500 flex items-center justify-center text-white text-4xl font-bold">
                   {{ username.charAt(0).toUpperCase() }}
                 </div>
               </div>
@@ -86,7 +86,6 @@ onMounted(async () => {
           <div class="space-y-3">
             <div>
               <h2 class="text-2xl font-bold text-gray-900">{{ username }}</h2>
-              <p class="text-gray-500">{{ email }}</p>
             </div>
 
             <!-- Stats -->
