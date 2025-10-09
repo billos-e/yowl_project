@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('title')->nullable();
             $table->text('content');
-            $table->string('site_url', 255)->nullable();
+            $table->text('site_url')->nullable();
             $table->string('site_title')->nullable();
             $table->string('site_image')->nullable();
             $table->foreignId('user_id')->constrained()->onDelete('cascade');

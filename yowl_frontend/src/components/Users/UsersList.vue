@@ -5,7 +5,7 @@ import { useUsersStore } from '../../stores/User';
 
 const store = useUsersStore();
 const users = ref([]);
-const emit = defineEmits(['close'])
+
 
 const deleteUser = (id) => {
     store.deleteUser(id)
@@ -28,7 +28,7 @@ onMounted(()=>{
 watch(
   () => store.users,
   (newData) => {
-    users.data = newData
+    users.value.data = newData
   },
   { immediate: true },
 )
