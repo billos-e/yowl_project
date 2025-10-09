@@ -148,8 +148,8 @@ Le fichier docker-compose.yml gère automatiquement tous les services nécessair
 - **Email:** bill.ahognonvi@epitech.eu
 - **Portfolio:** 
 
-#### Wilfried DEGUENON 
-- **Email:** wilfried.deguenon@epitech.eu
+#### AHISSOU Elvis
+- **Email:** elvis.ahissou@epitech.eu
 - **Portfolio:** []()
   
 ## 🤝 Contribuer
