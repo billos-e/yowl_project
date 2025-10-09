@@ -20,8 +20,6 @@ const formData = reactive({
   content: '',
 });
 
-const emit = defineEmits(['avis-created']);
-
 const addAvis = async () => {
 
   if (!formData.title || formData.title.trim() === '' || !formData.site_url || formData.site_url.trim() === '' || !formData.content || formData.content.trim() === '') {

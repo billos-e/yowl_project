@@ -7,7 +7,6 @@ import AppHeader from "../components/Layout/AppHeader.vue";
 
 
 const router = useRouter()
-const store = useAvisStore()
 const userstore = useUsersStore()
 
 if(!userstore.currentUser) router.push({ name: 'home' });
