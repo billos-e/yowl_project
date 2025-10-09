@@ -1,5 +1,5 @@
 <script setup>
-import { reactive, ref, watch, computed } from 'vue';
+import { reactive, ref, watch } from 'vue';
 import { useUsersStore } from '../stores/User';
 import AppHeader from "../components/Layout/AppHeader.vue";
 

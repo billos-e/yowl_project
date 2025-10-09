@@ -71,7 +71,6 @@ const saveEdit = async () => {
     content: editedContent.value
   });
   if (updated) {
-    props.comment.content = editedContent.value
     emit("comment_updated", updated)
     editMode.value = false;
   }

@@ -2,7 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const loginForm = document.getElementById('login-form');
     const postForm = document.getElementById('post-form');
     const logoutBtn = document.getElementById('logout-btn');
-    const url = 'http://127.0.0.1:9000/api';
+    const url = 'https://yowl-main-bd0avx.laravel.cloud/api';
     
     const token = localStorage.getItem('token');
     if (token) {
