@@ -11,7 +11,6 @@ const store = useUsersStore();
 const users = ref([]);
 const searchQuery = ref('');
 const router = useRouter();
-const emit = defineEmits(['close']);
 
 if(!store.currentUser) router.push({ name: 'home' });
 

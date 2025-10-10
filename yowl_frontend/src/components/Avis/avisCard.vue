@@ -1,11 +1,10 @@
 <script setup>
-import { ref, onMounted, computed } from 'vue'
+import { ref, onMounted} from 'vue'
 import { useAvisStore } from "../../stores/Avis.js"
-import editAvis from "./editAvis.vue"
-import { useUsersStore } from "../../stores/User.js"
+
 
 const store = useAvisStore();
-const userstore = useUsersStore();
+
 const editing = ref(false);
 const editedContent = ref("");
 
@@ -16,7 +15,6 @@ const props = defineProps({
   },
 })
 
-const emit = defineEmits(['edit', 'delete'])
 
 const likeCount = ref(0);
 const dislikeCount = ref(0);
@@ -103,27 +101,6 @@ const toggleliKe = async () => {
   dislikeCount.value = reset.dislike
 };
 
-const handleDelete = async () => {
-  if (confirm("Êtes-vous sûr de vouloir supprimer cet avis ?")) {
-    await store.deleteAvis(props.avis.id);
-
-    emit('delete')
-  }
-
-}
-
-const handleEdit = () => {
-  editing.value = true;
-  editedContent.value = props.avis.content;
-};
-
-const saveEdit = async () => {
-  const updated = await store.updateAvis(props.avis.id, {
-    content: editedContent.value,
-  });
-  // avisUnique.value.content = updated.content;
-  editing.value = false;
-};
 
 const cancelEdit = () => {
   editing.value = false;
