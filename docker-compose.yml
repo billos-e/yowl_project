@@ -1,43 +1,63 @@
 
-
 services:
-  laravel:
+  nginx:
+    image: nginx:stable
+    container_name: nginx_server
+    ports:
+      - "9000:80"
+    volumes:
+      - ./yowl_backend:/var/www
+      - ./yowl_backend/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - backend
+      - db
+
+  backend:
     build:
       context: ./yowl_backend
-    container_name: laravel_app
-    ports:
-      - "9000:9000" # port local 9000 → interne 9000
+      dockerfile: Dockerfile
+    working_dir: /var/www
+    container_name: laravel_backend
+    expose:
+      - "9000"
     volumes:
-      - ./yowl_backend:/var/www/html
+      - ./yowl_backend:/var/www
     environment:
-      - APP_ENV=local
-      - APP_DEBUG=true
-    command: php artisan serve --host=0.0.0.0 --port=9000
+      APP_ENV: production
+      APP_DEBUG: false
+      APP_KEY: base64:SomeGeneratedKeyHere
+      DB_CONNECTION: mysql
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_DATABASE: laravel
+      DB_USERNAME: laravel
+      DB_PASSWORD: laravel
+    depends_on:
+      - db
 
-  vue:
-    build:
-      context: ./yowl_frontend
-    container_name: vue_app
-    ports:
-      - "3000:3000" # port local 3000 → interne 3000
-    volumes:
-      - ./yowl_frontend:/app
-    environment:
-      - NODE_ENV=development
-    command: npm run dev -- --port 3000 --host
-
-  mysql:
-    image: mysql:8
+  db:
+    image: mysql:8.0
     container_name: mysql_db
-    ports:
-      - "3308:3306"
+    restart: always
     environment:
-      MYSQL_ROOT_PASSWORD: laravel_pass
-      MYSQL_DATABASE: laravel_db
-      MYSQL_USER: laravel_user
-      MYSQL_PASSWORD: laravel_pass
+      MYSQL_DATABASE: laravel
+      MYSQL_USER: laravel
+      MYSQL_PASSWORD: laravel
+      MYSQL_ROOT_PASSWORD: root
     volumes:
       - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+
+  frontend:
+    build:
+      context: ./yowl_frontend
+      dockerfile: Dockerfile
+    container_name: vue_frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - nginx
 
 volumes:
   db_data:
