@@ -1,65 +1,34 @@
-# Étape 1 : choisir l’image de base PHP avec FPM
-FROM php:8.2-fpm
+# Étape 1 : build des dépendances PHP avec Composer
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --prefer-dist --optimize-autoloader
 
-# # Étape 2 : installer les extensions et dépendances nécessaires
-# RUN apt-get update && apt-get install -y \
-#     git curl zip unzip libpq-dev libonig-dev libxml2-dev libzip-dev \
-#     && docker-php-ext-install pdo pdo_mysql mbstring zip exif pcntl bcmath
+# Étape 2 : build Laravel (production)
+FROM php:8.3-fpm
 
-# # Étape 3 : installer Composer
-# COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
-
-# # Étape 4 : définir le répertoire de travail
-# WORKDIR /var/www/html
-
-# # Étape 5 : copier les fichiers Laravel
-# COPY . .
-
-# # Étape 6 : installer les dépendances PHP
-# RUN composer install
-
-# # Étape 7 : donner les permissions aux dossiers nécessaires
-# RUN chmod -R 777 storage bootstrap/cache
-
-# # Étape 8 : lancer le serveur Laravel sur le port 9000
-# CMD php artisan serve --host=0.0.0.0 --port=9000
-# -------
-
-# FROM php:7.4-fpm
-
-# Copy composer.lock and composer.json into the working directory
-COPY composer.lock composer.json /var/www/html/
-
-# Set working directory
-WORKDIR /var/www/html/
-
-# Install dependencies for the operating system software
+# Installer dépendances système
 RUN apt-get update && apt-get install -y \
-    build-essential \
-    libpng-dev \
-    zip \
-    vim \
-    git \
-    curl
+    git unzip zip libpng-dev libjpeg-dev libfreetype6-dev \
+    libzip-dev libicu-dev libonig5 \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd pdo pdo_mysql intl zip opcache bcmath
 
-# Install extensions for php
-RUN docker-php-ext-install pdo_mysql
-RUN docker-php-ext-install gd
+# Copier le code Laravel
+WORKDIR /var/www
+COPY . /var/www
 
-# Install composer (php package manager)
-RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local/bin --filename=composer
+# Copier les dépendances Composer depuis l’étape précédente
+COPY --from=vendor /app/vendor /var/www/vendor
 
-# Copy existing application directory contents to the working directory
-COPY . /var/www/html
+# Copier le script d’entrée
+COPY ./entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
-# Assign permissions of the working directory to the www-data user
-RUN chown -R www-data:www-data \
-    /var/www/html/storage \
-    /var/www/html/bootstrap/cache
+# Donner les bons droits d’accès
+RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
-RUN php artisan migrate
-
-# Expose port 9000 and start php-fpm server (for FastCGI Process Manager)
 EXPOSE 9000
-# CMD ["php-fpm"]
-# CMD php artisan serve --host=0.0.0.0 --port=9000
+
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["php-fpm"]
