@@ -1,27 +1,90 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="style.css">
-    <title>Login</title>
+	<title>Login V1</title>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" type="text/css" href="css/util.css">
+	<link rel="stylesheet" type="text/css" href="css/main.css">
 </head>
 <body>
+	
+  <div class="limiter">
+    <div class="container-login100">
+      <div class="wrap-login100">
+        
+        <!-- Section connection -->
+				<form id="login-form" class="form">
+					<span class="form-title">
+						Let's Yowl !!
+					</span>
 
-  <form id="login-form">
-    <h2>Connexion</h2>
-    <input type="email" id="email" placeholder="Email" required>
-    <input type="password" id="password" placeholder="Mot de passe" required>
-    <button type="submit">Se connecter</button>
-  </form>
+					<div class="wrap-input100 validate-input" data-validate = "Valid email is required: ex@abc.xyz">
+						<input class="input100" type="text" name="email" id="email" placeholder="Email">
+						<span class="focus-input100"></span>
+					</div>
 
-  <form id="post-form" style="display:none;">
-    <h2>Nouveau Post</h2>
-    <input type="text" id="post-title" placeholder="Title" required>
-    <textarea id="post-content" placeholder="Quoi de neuf ?" required></textarea>
-    <button type="submit">Publier</button>
-    <button type="button" id="logout-btn">Se déconnecter</button>
-  </form>
-    
-    <script src="login.js"></script>
+					<div class="wrap-input100 validate-input" data-validate = "Password is required">
+						<input class="input100" type="password" name="pass" id="password" placeholder="Mot de passe">
+						<span class="focus-input100"></span>
+					</div>
+					
+					<div class="container-form-btn">
+						<button type="submit" class="form-btn">
+							Connexion
+						</button>
+					</div>
+				</form>
+
+        <!-- Section commentaire -->
+        <form id="post-form" class="form">
+          <span class="form-title">
+            Let's Yowl !!
+          </span>
+
+          <div class="wrap-input100 validate-input" data-validate = "Title is required">
+            <input class="input1" type="text" name="title" id="post-title" placeholder="Ajoutez un avis">
+            <span class="focus-input100"></span>
+          </div>
+
+          <div class="wrap-input100 validate-input" data-validate = "Content is required">
+            <textarea class="input1" name="content" id="post-content" placeholder="Dites en plus..."></textarea>
+            <span class="focus-input100"></span>
+          </div>
+
+          <div class="container-form-btn">
+            <button type="submit" id="create-btn" class="form-btn">
+              <span>
+                Créer un Post
+              </span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Bouton de deconnexion -->
+        <div class="container-form-btn">
+          <button type="button" id="logout-btn" class="form-btn">
+            <span>
+              Déconnexion
+            </span>
+          </button>
+        </div>
+        
+        <!-- Lien vers la commu -->
+        <div class="text-center p-t-20">
+          <a class="txt2" href="http://localhost/allAvis">
+            Accéder à la communauté (ctrl + click)
+            <i class="fa fa-long-arrow-right m-l-5" aria-hidden="true"></i>
+          </a>
+        </div>
+			</div>
+      
+		</div>
+
+
+	</div>
+	
+  <script src="login.js"></script>
+
 </body>
 </html>

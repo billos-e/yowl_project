@@ -1,15 +1,15 @@
-# Étape 1 : image Node
-FROM node:20
-
-# Étape 2 : répertoire de travail
+# Étape 1 : build
+FROM node:20 AS build
 WORKDIR /app
-
-# Étape 3 : copier et installer les dépendances
-COPY package*.json .
+COPY package*.json ./
 RUN npm install
-
-# Étape 4 : copier le reste du projet
 COPY . .
+RUN npm run build
 
-# Étape 5 : lancer le serveur de développement Vue sur le port 3000
-CMD ["npm", "run", "dev", "--", "--port", "3000", "--host"]
+# Étape 2 : servir via Nginx
+FROM nginx:stable
+COPY --from=build /app/dist /usr/share/nginx/html
+
+# Expose le port 8080 pour le frontend
+EXPOSE 8080
+CMD ["nginx", "-g", "daemon off;"]

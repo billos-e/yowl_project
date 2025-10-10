@@ -1,25 +1,34 @@
-# Étape 1 : choisir l’image de base PHP avec FPM
-FROM php:8.2-fpm
+# Étape 1 : build des dépendances PHP avec Composer
+FROM composer:2 AS vendor
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-scripts --prefer-dist --optimize-autoloader
 
-# Étape 2 : installer les extensions et dépendances nécessaires
+# Étape 2 : build Laravel (production)
+FROM php:8.3-fpm
+
+# Installer dépendances système
 RUN apt-get update && apt-get install -y \
-    git curl zip unzip libpq-dev libonig-dev libxml2-dev libzip-dev \
-    && docker-php-ext-install pdo pdo_mysql mbstring zip exif pcntl bcmath
+    git unzip zip libpng-dev libjpeg-dev libfreetype6-dev \
+    libzip-dev libicu-dev libonig5 \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd pdo pdo_mysql intl zip opcache bcmath
 
-# Étape 3 : installer Composer
-COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+# Copier le code Laravel
+WORKDIR /var/www
+COPY . /var/www
 
-# Étape 4 : définir le répertoire de travail
-WORKDIR /var/www/html
+# Copier les dépendances Composer depuis l’étape précédente
+COPY --from=vendor /app/vendor /var/www/vendor
 
-# Étape 5 : copier les fichiers Laravel
-COPY . .
+# Copier le script d’entrée
+COPY ./entrypoint.sh /usr/local/bin/entrypoint.sh
+RUN chmod +x /usr/local/bin/entrypoint.sh
 
-# Étape 6 : installer les dépendances PHP
-RUN composer install
+# Donner les bons droits d’accès
+RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
-# Étape 7 : donner les permissions aux dossiers nécessaires
-RUN chmod -R 777 storage bootstrap/cache
+EXPOSE 9000
 
-# Étape 8 : lancer le serveur Laravel sur le port 9000
-CMD php artisan serve --host=0.0.0.0 --port=9000
+ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
+CMD ["php-fpm"]
