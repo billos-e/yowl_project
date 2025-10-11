@@ -77,8 +77,6 @@ Route::prefix('/user')->controller(UserController::class)->name('user.')->group(
 Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
     ->name('verification.verify');
 
-Route::middleware('auth:sanctum')->group(function () {
-});
 Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
     ->name('verification.resend');
 

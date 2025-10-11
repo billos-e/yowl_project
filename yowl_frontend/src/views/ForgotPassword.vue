@@ -1,7 +1,8 @@
 <template>
+    <router-link :to="{name : 'Login'}">Retour à la connexion</router-link>
     <div v-if="show=='forgot'">
         <p>Renseignez votre addresse mail verifié</p>
-        <p>Votre mail n'étais pas vérifié ? Clickez <button @click="show='email'">ici</button></p>
+        <p>Votre mail n'étais pas vérifié ? Cliquez <button @click="show='email'">"ici"</button></p>
         
         <form @submit.prevent="forgotPassword">
             <label for="email_pass">Email</label>
