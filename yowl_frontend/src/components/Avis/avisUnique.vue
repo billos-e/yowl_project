@@ -5,6 +5,7 @@ import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
 import { useRouter } from 'vue-router'
+import Report from "../Report/Report.vue"
 
 const props = defineProps({
   id: {
@@ -86,10 +87,9 @@ const cancelEdit = () => {
 const deleteAvis = async () => {
   showMenu.value = false;
   if (confirm("Êtes-vous sûr de vouloir supprimer cet avis ?")) {
-    const res = await store.deleteAvis(avisUnique.value.id);
-    if (res) {
-      alert("Avis supprimé !");
-    }
+    await store.deleteAvis(avisUnique.value.id);
+    router.push({ name: 'AllAvis'})
+
   }
 };
 </script>
@@ -231,6 +231,8 @@ const deleteAvis = async () => {
               <span class="font-medium text-sm">Dislike</span>
             </button>
 
+
+            <Report :id="avisUnique.id" v-if="userstore.currentUser?.id !== avisUnique.user?.id" />
             <button
                 @click="openform = !openform"
                 class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 rounded-lg transition flex-1 justify-center"

@@ -5,12 +5,16 @@ import { useAvisStore } from '../stores/Avis';
 import UsersList from "../components/Users/UsersList.vue"
 import AppHeader from "../components/Layout/AppHeader.vue";
 import { reactive, ref, watch, onMounted } from 'vue';
+import {useReportStore} from "../stores/Report.js";
 
 const router = useRouter();
 const store = useUsersStore();
 const avisStore = useAvisStore();
+const reportStore = useReportStore();
 const show = ref(null);
 const sidebarOpen = ref(false);
+const allAvis=ref([]);
+const allReport = ref([]);
 
 if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' });
 
@@ -38,8 +42,11 @@ const updateAdminStats = async () => {
 
   await avisStore.fetchAvis();
   const avisList = avisStore.avisList || [];
+  allAvis.value = avisList;
   adminStats.totalAvis = avisList.length;
 
+  allReport.value = await reportStore.fetchReports()
+  console.log(allReport.value)
   const titres = avisStore.avisList.map(item => item.site_title)
   const titresUniques = new Set(titres)
   const site_name = [...titresUniques]
