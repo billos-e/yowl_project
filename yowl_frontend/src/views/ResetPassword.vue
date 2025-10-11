@@ -30,9 +30,10 @@ const resetPassword = async () => {
         }, 3000);
 
         delay.value = ''
+    } else {
+        delay.value = 'Modification échoué...'
     }
     
-    delay.value = 'Modification échoué...'
 };
 </script>
 
