@@ -117,7 +117,7 @@ export const useUsersStore = defineStore('board', {
             this.currentUser = null;
             const toast = useToast();
             toast.error('Vous êtes déconnecté. À bientôt !')
-            window.location.href = '/allavis'
+            window.location.href = '/allAvis'
         },
 
         // method user 
