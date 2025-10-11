@@ -59,7 +59,13 @@ class EmailVerificationController extends Controller
      */
     public function resend(Request $request)
     {
-        $user = $request->user();
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'message' => 'User not found'
+            ], 404);
+        }
 
         if ($user->hasVerifiedEmail()) {
             return response()->json([

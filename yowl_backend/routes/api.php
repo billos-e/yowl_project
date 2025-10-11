@@ -67,9 +67,9 @@ Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 've
     ->name('verification.verify');
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
-        ->name('verification.resend');
 });
+Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
+    ->name('verification.resend');
 
 // reinitialisation mdp
 Route::post('/password/forgot', [PasswordResetController::class, 'sendResetLink']);

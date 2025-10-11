@@ -122,6 +122,49 @@ export const useUsersStore = defineStore('board', {
 
         // method user 
 
+        async passwordForget (email) {
+            try {
+                const response = await api.post('/password/forgot', {
+                    "email": email
+                })
+
+                return response.data.message;
+
+            } catch (error) {
+                const mes = error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                
+                console.log(mes);
+                return mes;
+            }
+        },
+
+        async sendVerificationMail (email) {
+            
+            try {
+                const response = await api.post('/email/resend', {
+                    "email": email
+                })
+
+                const mes = response.data.message;
+                const toast = useToast();
+                console.log(mes);
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                } else {
+                    toast.error(mes)
+                }
+                
+                return mes;
+
+            } catch (error) {
+                const mes = error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                
+                console.log(mes);
+                return mes;
+            }
+        },
+
         async changeInfos(id, data) {
             try {
 
