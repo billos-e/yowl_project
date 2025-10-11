@@ -48,6 +48,32 @@ export const useUsersStore = defineStore('board', {
             return false;
         },
 
+        async verifyMail(query) {
+            const { id, hash, expires, signature } = query;
+
+            try {
+                const response = await api.get(`/email/verify/${id}/${hash}`, {
+                    params: { expires, signature }
+                });
+                
+                const mes = response.data.message;
+                const toast = useToast();
+
+                console.log(response);
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                } else {
+                    toast.error(mes)
+                }
+                return mes
+            } catch (error) {
+                console.log(
+                    error.response?.data?.message || error.message || 'Erreur de vérification'
+                );
+            }
+        },
+
         async doLogin(data) {
             const response = await auth.login(data);
 
