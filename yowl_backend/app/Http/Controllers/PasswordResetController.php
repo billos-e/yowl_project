@@ -32,6 +32,13 @@ class PasswordResetController extends Controller
             ], 404);
         }
 
+        // si email non verifié, renvoi
+        if(!$user->email_verified_at) {
+            return response()->json([
+                'message' => 'Vous n\'aviez pas verifié votre mail'
+            ], 403);
+        }
+
         // suppresion des anciennes demandes
         DB::table('password_reset_tokens')
             ->where('email', $request->email)
