@@ -18,23 +18,30 @@ class VerifyEmailNotification extends Notification
      */
     protected function verificationUrl($notifiable)
     {
-        $url = URL::temporarySignedRoute(
+        // recuperation id et hash
+        $id = $notifiable->getKey();
+        $hash = sha1($notifiable->getEmailForVerification());
+
+        // création url avec signature
+        $temporaryUrl = URL::temporarySignedRoute(
             'verification.verify',
             Carbon::now()->addMinutes(60),
             [
-                'id' => $notifiable->getKey(),
-                'hash' => sha1($notifiable->getEmailForVerification()),
+                'id' => $id,
+                'hash' => $hash
             ]
         );
 
-        $frontendUrl = config('app.frontend_url') . '/verify-email';
-
-        $parsedUrl = parse_url($url);
+        // extraction de la signature
+        $parsedUrl = parse_url($temporaryUrl);
         parse_str($parsedUrl['query'], $queryParams);
 
+        // construction URL front et renvoi
+        $frontendUrl = config('app.frontend_url') . '/verify-email';
+
         return $frontendUrl . '?' . http_build_query([
-            'id' => $queryParams['id'],
-            'hash' => $queryParams['hash'],
+            'id' => $id,
+            'hash' => $hash,
             'expires' => $queryParams['expires'],
             'signature' => $queryParams['signature'],
         ]);
