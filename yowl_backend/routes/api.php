@@ -8,8 +8,7 @@ use App\Http\Controllers\AvisController;
 use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
-
-
+use App\Http\Controllers\PasswordResetController;
 
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
@@ -71,3 +70,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
         ->name('verification.resend');
 });
+
+// reinitialisation mdp
+Route::post('/password/forgot', [PasswordResetController::class, 'sendResetLink']);
+Route::post('/password/reset', [PasswordResetController::class, 'reset']);
