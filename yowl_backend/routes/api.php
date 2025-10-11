@@ -7,6 +7,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AvisController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
+use App\Http\Controllers\ReportController;
 
 
 
@@ -39,6 +40,14 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::get('/users/{id}/followers', [FollowController::class, 'followers']);
     Route::get('/users/{id}/followings', [FollowController::class, 'followings']);
+
+    Route::post('/avis/{avis_id}/report', [ReportController::class, 'report']);
+
+
+    Route::get('/avis/{avis_id}/has-reported', [ReportController::class, 'hasReported']);
+
+
+    Route::get('/reports', [ReportController::class, 'index']);
 
 });
 
