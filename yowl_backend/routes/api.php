@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\AvisController;
+use App\Http\Controllers\EmailVerificationController;
 use App\Http\Controllers\VoteController;
 use App\Http\Controllers\FollowController;
 
@@ -61,3 +62,12 @@ Route::prefix('/user')->controller(UserController::class)->name('user.')->group(
     });
 });
 
+// email verfication
+
+Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->name('verification.verify');
+
+Route::middleware('auth:sanctum')->group(function () {
+    Route::post('/email/resend', [EmailVerificationController::class, 'resend'])
+        ->name('verification.resend');
+});
