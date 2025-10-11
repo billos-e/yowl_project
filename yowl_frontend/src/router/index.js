@@ -11,12 +11,19 @@ import EditInfos from '../views/EditInfos.vue';
 import UserDetails from '../views/UserDetails.vue';
 import AlluserView from '../views/AlluserView.vue';
 import NotFoundView from '../views/NotFoundView.vue';
+import VerifyEmail from '../views/VerifyEmail.vue';
 
 const routes = [
     {
         path: '/',
         name: 'home',
         component: HomeView,
+    },
+
+    {
+        path: '/verify-email',
+        name: 'verify',
+        component: VerifyEmail,
     },
 
     {
