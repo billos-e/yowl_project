@@ -69,6 +69,11 @@ class UserController extends Controller
             'birthday' => 'date',
         ]);
 
+        if ($request->filled('email')) {
+            $user->email_verified_at = NULL;
+        };
+
+
         $user->update($validatedData);
 
         return response()->json([
