@@ -12,6 +12,8 @@ import UserDetails from '../views/UserDetails.vue';
 import AlluserView from '../views/AlluserView.vue';
 import NotFoundView from '../views/NotFoundView.vue';
 import VerifyEmail from '../views/VerifyEmail.vue';
+import ResetPassword from '../views/ResetPassword.vue';
+import ForgotPassword from '../views/ForgotPassword.vue';
 
 const routes = [
     {
@@ -24,6 +26,18 @@ const routes = [
         path: '/verify-email',
         name: 'verify',
         component: VerifyEmail,
+    },
+
+    {
+        path: '/reset-password',
+        name: 'resetPass',
+        component: ResetPassword,
+    },
+
+    {
+        path: '/forgot-password',
+        name: 'forgotPass',
+        component: ForgotPassword,
     },
 
     {

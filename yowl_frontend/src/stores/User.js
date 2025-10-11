@@ -58,8 +58,6 @@ export const useUsersStore = defineStore('board', {
                 
                 const mes = response.data.message;
                 const toast = useToast();
-
-                console.log(response);
                 
                 if(response.status == 200) {
                     toast.success(mes);
@@ -87,6 +85,29 @@ export const useUsersStore = defineStore('board', {
                 const toast = useToast();
                 toast.error('Oups, Informations incorrectes')
             }
+        },
+
+        async resetPass(data) {
+            try {
+                const response = await api.post('/password/reset', data);
+                
+                const mes = response.data.message;
+                const toast = useToast();
+                console.log(mes);
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                    return true
+                } else {
+                    toast.error(mes)
+                }
+                
+            } catch (error) {
+                console.log(
+                    error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                );
+            }
+            return false
         },
         
         async doLogout() {
