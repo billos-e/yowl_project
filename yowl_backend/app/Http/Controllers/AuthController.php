@@ -26,6 +26,9 @@ class AuthController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
+        // envoi du mail de verification
+        $user->sendEmailVerificationNotification();
+
         $token = $user->createToken('api-token')->plainTextToken;
 
         return response()->json([
