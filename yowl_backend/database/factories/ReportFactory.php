@@ -22,7 +22,6 @@ class ReportFactory extends Factory
             'user_id' => User::factory(),
             'avis_id' => Avis::factory(),
             'reason' => $this->faker->randomElement(['spam','harassment','copyright','other']),
-            'details' => $this->faker->optional()->sentence(),
         ];
     }
 }
