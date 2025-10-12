@@ -7,7 +7,7 @@ use Tests\TestCase;
 use App\Models\User;
 use App\Models\Avis;
 
-class AvisTest extends TestCase
+class AvisControllerTest extends TestCase
 {
     use RefreshDatabase;
 
