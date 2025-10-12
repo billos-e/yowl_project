@@ -21,7 +21,7 @@ class VoteFactory extends Factory
         return [
             'user_id' => User::factory(),
             'avis_id' => Avis::factory(),
-            'value' => $this->faker->randomElement(['like', 'dislike']),
+            'vote' => $this->faker->randomElement(['like', 'dislike']),
         ];
     }
 }
