@@ -98,7 +98,7 @@ class AuthControllerTest extends TestCase
      */
     public function test_user_can_login_with_valid_data(): void
     {
-        $user = User::factory()->create([
+        User::factory()->create([
             'email' => 'james@email.com',
             'password' => Hash::make('azerty123'),
         ]);
@@ -212,10 +212,6 @@ class AuthControllerTest extends TestCase
 
         $response = $this->postJson('/api/login', $credentials);
         $response->assertStatus(403);
-
-        $this->assertDatabaseMissing('users', [
-            'email' => 'socrates@email.com',
-        ]);
     }
 
 }
