@@ -45,7 +45,7 @@ watch(
     <div class="flex items-center justify-between">
       <div>
         <h2 class="text-2xl font-bold text-gray-900">Gestion des utilisateurs</h2>
-        <p class="text-sm text-gray-600 mt-1">2 utilisateur(s) total</p>
+        <p class="text-sm text-gray-600 mt-1">{{ users.length}} utilisateur(s) total</p>
       </div>
       <button
           @click="$emit('close')"
