@@ -2,7 +2,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue';
 import { useRouter } from 'vue-router';
 import { useUsersStore } from '../../stores/User';
-import { Menu, X, Plus, User, Settings, LogOut, Home, MessageSquare, Users } from 'lucide-vue-next';
+import { Menu, X, Plus, User, LogOut, Home, MessageSquare, Users } from 'lucide-vue-next';
 
 const router = useRouter();
 const userStore = useUsersStore();
@@ -26,6 +26,7 @@ const navigateTo = (routeName) => {
   router.push({ name: routeName });
   mobileMenuOpen.value = false;
   userMenuOpen.value = false;
+  console.log(props.activeRoute);
 };
 
 const logout = async () => {
