@@ -21,14 +21,11 @@ COPY . /var/www
 # Copier les dépendances Composer depuis l’étape précédente
 COPY --from=vendor /app/vendor /var/www/vendor
 
-# Copier le script d’entrée
-COPY ./entrypoint.sh /usr/local/bin/entrypoint.sh
-RUN chmod +x /usr/local/bin/entrypoint.sh
+
 
 # Donner les bons droits d’accès
 RUN chown -R www-data:www-data /var/www/storage /var/www/bootstrap/cache
 
 EXPOSE 9000
 
-ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["php-fpm"]
