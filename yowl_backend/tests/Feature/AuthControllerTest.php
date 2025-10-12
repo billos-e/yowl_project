@@ -14,6 +14,11 @@ class AuthControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    /**
+     * Verify if a user can register with valid infos
+     *
+     * @return void
+     */
     public function test_a_user_can_register_successfully(): void
     {
         Notification::fake();
@@ -41,7 +46,7 @@ class AuthControllerTest extends TestCase
         ]);
 
         $user = User::where('email', 'test@email.com')->first();
-        Notification::assertSentTo($user, VerifyEmail::class);
+        Notification::assertSentTo($user, \App\Notifications\VerifyEmailNotification::class);
     }
 
-    }
+}
