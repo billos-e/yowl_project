@@ -1,0 +1,53 @@
+name: Docker CI/CD Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      # --- Récupérer le code ---
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # --- Se connecter à Docker Hub (tu dois créer un compte sur dockerhub et ajouter les infos sur github (secrets and actions)---
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # --- Construire et pousser yowl_backend ---
+      - name: Build & Push yowl_backend Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./yowl_backend
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:latest
+
+      # --- Construire et pousser yowl_frontend ---
+      - name: Build & Push Vue Frontend Image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./yowl_frontend
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/vue-frontend:latest
+
+      # --- Exécuter les tests laravel ---
+      - name: Run laravel tests
+        run: |
+          docker run --rm ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:latest php artisan test
+
+      # --- Déploiement de yowl_frontend sur netlify ---
+      - name: Deploy to netlify
+        uses: nwtgck/actions-netlify@v2
+        with:
+          publish-dir: ./yowl_frontend/dist
+          production-branch: main
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          deploy-message: "Déploiement automatique via Docker + GitHub Actions"
+
+      
