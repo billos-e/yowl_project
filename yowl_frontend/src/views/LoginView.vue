@@ -121,6 +121,12 @@ const login = async () => {
               <a  class="text-purple-600 hover:underline font-medium">ici</a>
             </router-link>
           </p>
+          <p class="text-center text-sm text-gray-700">
+
+            <router-link to="/forgot-password">
+              <a  class="text-purple-600 hover:underline font-medium">Mot de passe oublié? </a>
+            </router-link>
+          </p>
         </form>
       </div>
     </div>

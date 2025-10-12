@@ -3,14 +3,20 @@ import { useRouter } from 'vue-router';
 import { useUsersStore } from '../stores/User';
 import { useAvisStore } from '../stores/Avis';
 import UsersList from "../components/Users/UsersList.vue"
+import AvisList from "../components/Avis/AvisList.vue"
+import ReportsList from "../components/Report/ReportsList.vue"
 import AppHeader from "../components/Layout/AppHeader.vue";
 import { reactive, ref, watch, onMounted } from 'vue';
+import {useReportStore} from "../stores/Report.js";
 
 const router = useRouter();
 const store = useUsersStore();
 const avisStore = useAvisStore();
+const reportStore = useReportStore();
 const show = ref(null);
 const sidebarOpen = ref(false);
+const allAvis=ref([]);
+const allReport = ref([]);
 
 if (store.currentUser.is_admin !== 1) router.push({ name: 'AvisUser' });
 
@@ -23,9 +29,16 @@ const adminStats = reactive({
   totalLikes: 0
 });
 
-
 const showList = () => {
-  show.value = 'userList';
+  show.value = 'usersList';
+}
+
+const showAvisList = () => {
+  show.value = 'avisList';
+}
+
+const showReports = () => {
+  show.value = 'reportsList';
 }
 
 const hideList = () => {
@@ -38,8 +51,11 @@ const updateAdminStats = async () => {
 
   await avisStore.fetchAvis();
   const avisList = avisStore.avisList || [];
+  allAvis.value = avisList;
   adminStats.totalAvis = avisList.length;
 
+  allReport.value = await reportStore.fetchReports()
+  console.log(allReport.value)
   const titres = avisStore.avisList.map(item => item.site_title)
   const titresUniques = new Set(titres)
   const site_name = [...titresUniques]
@@ -68,7 +84,6 @@ onMounted(async () => {
   <AppHeader activeRoute="Admin" />
 
   <div class="min-h-screen bg-gray-50 flex">
-    <!-- Mobile overlay -->
     <div
         v-if="sidebarOpen"
         @click="sidebarOpen = false"
@@ -82,7 +97,6 @@ onMounted(async () => {
       ]"
     >
       <div class="flex flex-col h-full">
-        <!-- Logo section -->
         <div class="px-6 py-6 border-b border-gray-200">
           <div class="flex items-center gap-3">
             <div class="w-10 h-10 bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shadow-sm">
@@ -117,15 +131,28 @@ onMounted(async () => {
             <span>Dashboard</span>
           </router-link>
 
-          <router-link
-              :to="{ name: 'AllAvis' }"
+          <button
+              @click="showAvisList"
               class="w-full flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition font-medium"
           >
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path>
             </svg>
             <span>Tous les avis</span>
-          </router-link>
+          </button>
+
+          <button
+              @click="showReports"
+              class="w-full flex items-center gap-3 px-4 py-3 text-gray-700 hover:bg-gray-100 rounded-lg transition font-medium"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path>
+            </svg>
+            <span>Avis signalés</span>
+            <span v-if="allReport.length > 0" class="ml-auto bg-red-600 text-white text-xs font-bold px-2 py-1 rounded-full">
+              {{ allReport.length }}
+            </span>
+          </button>
 
           <button
               @click="showList"
@@ -188,7 +215,6 @@ onMounted(async () => {
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <!-- Users card -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition">
               <div class="flex items-center justify-between">
                 <div>
@@ -238,11 +264,9 @@ onMounted(async () => {
                   <p class="text-3xl font-bold text-gray-900">{{ adminStats.totalLikes }}</p>
                 </div>
                 <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
-
                   <svg class="w-6 h-6 text-orange-600 " aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
                     <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 9h.01M8.99 9H9m12 3a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM6.6 13a5.5 5.5 0 0 0 10.81 0H6.6Z"/>
                   </svg>
-
                 </div>
               </div>
             </div>
@@ -264,7 +288,9 @@ onMounted(async () => {
           </div>
         </div>
 
-        <UsersList v-if="show==='userList'" @close="hideList"/>
+        <UsersList v-if="show==='usersList'" @close="hideList"/>
+        <AvisList v-if="show==='avisList'" @close="hideList"/>
+        <ReportsList v-if="show==='reportsList'" @close="hideList"/>
       </div>
     </main>
   </div>

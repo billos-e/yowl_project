@@ -17,6 +17,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Front End Url
+    |--------------------------------------------------------------------------
+    |
+    | This value is the url of the front side of the application. It will be
+    | used when the application will need to redirect user to login interface
+    | once he hit on button in verification or password reset email.
+    |
+    */
+
+    'frontend_url' => env('FRONTEND_URL', 'http://localhost:5173'),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Environment
     |--------------------------------------------------------------------------
     |
