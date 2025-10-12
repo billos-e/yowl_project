@@ -80,7 +80,6 @@ const resetPassword = async () => {
 
         <button
           type="submit"
-          :disabled="delay"
           class="w-full py-4 text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-purple-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-8"
         >
           <span v-if="!delay">Réinitialiser le mot de passe</span>

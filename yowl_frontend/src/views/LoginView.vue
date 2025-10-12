@@ -123,7 +123,7 @@ const login = async () => {
           </p>
           <p class="text-center text-sm text-gray-700">
 
-            <router-link to="/reset-password">
+            <router-link to="/forgot-password">
               <a  class="text-purple-600 hover:underline font-medium">Mot de passe oublié? </a>
             </router-link>
           </p>
