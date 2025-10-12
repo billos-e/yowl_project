@@ -42,12 +42,12 @@ jobs:
           docker run --rm ${{ secrets.DOCKERHUB_USERNAME }}/laravel-api:latest php artisan test
 
       # --- Déploiement de yowl_frontend sur netlify ---
-      - name: Deploy to netlify
-        uses: nwtgck/actions-netlify@v2
-        with:
-          publish-dir: ./yowl_frontend/dist
-          production-branch: main
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          deploy-message: "Déploiement automatique via Docker + GitHub Actions"
+      # - name: Deploy to netlify
+      #   uses: nwtgck/actions-netlify@v2
+      #   with:
+      #     publish-dir: ./yowl_frontend/dist
+      #     production-branch: main
+      #     github-token: ${{ secrets.GITHUB_TOKEN }}
+      #     deploy-message: "Déploiement automatique via Docker + GitHub Actions"
 
       
