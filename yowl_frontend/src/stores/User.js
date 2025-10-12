@@ -48,6 +48,30 @@ export const useUsersStore = defineStore('board', {
             return false;
         },
 
+        async verifyMail(query) {
+            const { id, hash, expires, signature } = query;
+
+            try {
+                const response = await api.get(`/email/verify/${id}/${hash}`, {
+                    params: { expires, signature }
+                });
+                
+                const mes = response.data.message;
+                const toast = useToast();
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                } else {
+                    toast.error(mes)
+                }
+                return mes
+            } catch (error) {
+                console.log(
+                    error.response?.data?.message || error.message || 'Erreur de vérification'
+                );
+            }
+        },
+
         async doLogin(data) {
             const response = await auth.login(data);
 
@@ -62,6 +86,29 @@ export const useUsersStore = defineStore('board', {
                 toast.error('Oups, Informations incorrectes')
             }
         },
+
+        async resetPass(data) {
+            try {
+                const response = await api.post('/password/reset', data);
+                
+                const mes = response.data.message;
+                const toast = useToast();
+                console.log(mes);
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                    return true
+                } else {
+                    toast.error(mes)
+                }
+                
+            } catch (error) {
+                console.log(
+                    error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                );
+            }
+            return false
+        },
         
         async doLogout() {
             await auth.logout();
@@ -74,6 +121,49 @@ export const useUsersStore = defineStore('board', {
         },
 
         // method user 
+
+        async passwordForget (email) {
+            try {
+                const response = await api.post('/password/forgot', {
+                    "email": email
+                })
+
+                return response.data.message;
+
+            } catch (error) {
+                const mes = error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                
+                console.log(mes);
+                return mes;
+            }
+        },
+
+        async sendVerificationMail (email) {
+            
+            try {
+                const response = await api.post('/email/resend', {
+                    "email": email
+                })
+
+                const mes = response.data.message;
+                const toast = useToast();
+                console.log(mes);
+                
+                if(response.status == 200) {
+                    toast.success(mes);
+                } else {
+                    toast.error(mes)
+                }
+                
+                return mes;
+
+            } catch (error) {
+                const mes = error.response?.data?.message || error.message || 'Erreur lors de réinitialisation'
+                
+                console.log(mes);
+                return mes;
+            }
+        },
 
         async changeInfos(id, data) {
             try {
