@@ -9,9 +9,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Password;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 
 class PasswordResetController extends Controller
 {
@@ -30,6 +28,13 @@ class PasswordResetController extends Controller
             return response()->json([
                 'message' => 'User not found'
             ], 404);
+        }
+
+        // si email non verifié, renvoi
+        if(!$user->email_verified_at) {
+            return response()->json([
+                'message' => 'Vous n\'aviez pas verifié votre mail'
+            ], 403);
         }
 
         // suppresion des anciennes demandes
