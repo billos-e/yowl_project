@@ -43,6 +43,7 @@ const deleteAvis = async (avisId, reportId) => {
   }
 
   deletingId.value = avisId;
+  console.log(reportId)
 
   try {
     await avisStore.deleteAvis(avisId);

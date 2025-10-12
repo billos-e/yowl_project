@@ -5,8 +5,8 @@ import { useAvisStore } from '../stores/Avis';
 import { useFollowStore } from '../stores/Follow';
 import { onMounted, reactive, watch, ref, computed } from 'vue';
 import AvisListforUser from "../components/Avis/avisListforUser.vue";
-import FollowersList from "../components/Follow/follower.vue";
-import FollowingsList from "../components/Follow/followings.vue";
+import FollowerComponentsList from "../components/Follow/followerComponent.vue";
+import FollowingsComponentList from "../components/Follow/followingsComponent.vue";
 import FollowOrUnfollow from "../components/Follow/followOrUnfollow.vue";
 import AppHeader from "../components/Layout/AppHeader.vue";
 
@@ -284,7 +284,7 @@ onMounted(async () => {
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnés</h2>
             <p class="text-gray-600">{{ stats.followers }} personne(s) vous suit</p>
           </div>
-            <FollowersList :profileId="user.id" />
+            <FollowerComponentsList :profileId="user.id" />
         </section>
 
         <section v-if="activeView === 'following'">
@@ -292,7 +292,7 @@ onMounted(async () => {
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnements</h2>
             <p class="text-gray-600">Vous suivez {{ stats.following }} personne(s)</p>
           </div>
-            <FollowingsList :profileId="user.id" />
+            <FollowingsComponentList :profileId="user.id" />
         </section>
 
         <section v-if="activeView === 'users'">

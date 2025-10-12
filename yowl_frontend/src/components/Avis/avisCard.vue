@@ -131,6 +131,7 @@ const handleReport = async () => {
     toast.success('Avis signalé avec succès')
   } catch (error) {
     toast.error('Erreur lors du signalement')
+    console.log(error)
   } finally {
     isReporting.value = false
   }
