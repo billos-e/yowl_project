@@ -56,19 +56,12 @@ onMounted(async () => {
 
 <template>
   <div class="min-h-screen bg-gray-50">
-    <!-- Header Navigation -->
     <AppHeader activeRoute="ShowUser" />
 
-    <!-- Main Content -->
     <main class="max-w-5xl mx-auto px-4 py-8">
-      <!-- Profile Card -->
       <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden mb-6">
-        <!-- Cover Image -->
         <div class="h-48 bg-gradient-to-r bg-purple-500 "></div>
-
-        <!-- Profile Info -->
         <div class="px-6 pb-6">
-          <!-- Avatar -->
           <div class="flex justify-between items-start -mt-16 mb-4">
             <div class="relative">
               <div class="w-32 h-32 rounded-full bg-white p-1 shadow-lg">
@@ -81,6 +74,7 @@ onMounted(async () => {
             <div class="mt-4">
               <followOrUnfollow :profileId="Number(id)"  @follow="updateUserStats" />
             </div>
+
           </div>
 
           <div class="space-y-3">
@@ -88,7 +82,6 @@ onMounted(async () => {
               <h2 class="text-2xl font-bold text-gray-900">{{ username }}</h2>
             </div>
 
-            <!-- Stats -->
             <div class="flex gap-6 pt-4 border-t border-gray-100">
               <div class="cursor-default hover:bg-gray-50 px-3 py-2 rounded-lg transition">
                 <span class="font-bold text-gray-900">{{ stats.posts }}</span>
@@ -107,7 +100,6 @@ onMounted(async () => {
         </div>
       </div>
 
-      <!-- Posts Section -->
       <div class="space-y-4">
         <div class="flex items-center justify-between mb-4">
           <h3 class="text-xl font-bold text-gray-900">Publications</h3>

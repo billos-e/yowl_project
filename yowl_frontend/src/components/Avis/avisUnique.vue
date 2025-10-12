@@ -5,7 +5,7 @@ import { useUsersStore } from "../../stores/User.js"
 import commentUnique from "../Comments/commentUnique.vue"
 import addComment from "../Comments/addComments.vue"
 import { useRouter } from 'vue-router'
-import Report from "../Report/Report.vue"
+import ReportAvis from "../Report/ReportAvis.vue"
 
 const props = defineProps({
   id: {
@@ -232,7 +232,7 @@ const deleteAvis = async () => {
             </button>
 
 
-            <Report :id="avisUnique.id" v-if="userstore.currentUser?.id !== avisUnique.user?.id" />
+            <ReportAvis :id="avisUnique.id" v-if="userstore.currentUser?.id !== avisUnique.user?.id" />
             <button
                 @click="openform = !openform"
                 class="flex items-center gap-2 px-4 py-2 hover:bg-gray-100 rounded-lg transition flex-1 justify-center"

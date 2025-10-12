@@ -10,7 +10,6 @@ const toast = useToast()
 const route=useRoute()
 const router=useRouter()
 const users = useUsersStore()
-const id=route.params.id
 
 if(!users.currentUser) {
 

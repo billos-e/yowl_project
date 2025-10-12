@@ -38,10 +38,54 @@ const resetPassword = async () => {
 </script>
 
 <template>
-  <form @submit.prevent="resetPassword">
-    <input v-model="form.password" type="password" placeholder="Nouveau mot de passe" />
-    <input v-model="form.password_confirmation" type="password" placeholder="Confirmer" />
-    <button type="submit">Réinitialiser</button>
-  </form>
-  <p>{{ delay }}</p>
+  <div class="min-h-screen flex items-center justify-center bg-purple-600 p-5">
+    <div class="bg-white rounded-2xl shadow-2xl p-12 w-full max-w-md">
+      <div class="text-center mb-10">
+        <h1 class="text-3xl font-bold text-gray-900 mb-3">
+          Réinitialisation
+        </h1>
+        <p class="text-gray-600">
+          Veuillez entrer votre nouveau mot de passe
+        </p>
+      </div>
+
+      <form @submit.prevent="resetPassword" class="space-y-6">
+        <div class="space-y-2">
+          <label for="password" class="block text-sm font-semibold text-gray-800">
+            Nouveau mot de passe
+          </label>
+          <input
+            id="password"
+            v-model="form.password"
+            type="password"
+            placeholder="Entrez votre nouveau mot de passe"
+            required
+            class="w-full px-4 py-3.5 text-base border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring-4 focus:ring-purple-100 outline-none transition-all placeholder-gray-400"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label for="password_confirmation" class="block text-sm font-semibold text-gray-800">
+            Confirmer le mot de passe
+          </label>
+          <input
+            id="password_confirmation"
+            v-model="form.password_confirmation"
+            type="password"
+            placeholder="Confirmez votre mot de passe"
+            required
+            class="w-full px-4 py-3.5 text-base border-2 border-gray-300 rounded-xl focus:border-purple-600 focus:ring-4 focus:ring-purple-100 outline-none transition-all placeholder-gray-400"
+          />
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-4 text-base font-semibold text-white bg-gradient-to-r from-purple-600 to-purple-800 rounded-xl hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0 transition-all disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0 mt-8"
+        >
+          <span v-if="!delay">Réinitialiser le mot de passe</span>
+          <span v-else>{{ delay }}</span>
+        </button>
+      </form>
+    </div>
+  </div>
 </template>

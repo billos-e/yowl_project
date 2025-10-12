@@ -1,5 +1,4 @@
 <script setup>
-import {useAvisStore} from "../stores/Avis.js";
 import addAvis from "../components/Avis/addAvis.vue"
 import { useUsersStore } from "../stores/User.js";
 import { useRouter } from "vue-router";
