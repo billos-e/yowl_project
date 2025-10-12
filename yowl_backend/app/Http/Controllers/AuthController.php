@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Models\User;
-
+use Carbon\Carbon;
 class AuthController extends Controller
 {
     public function register(Request $request)
@@ -53,6 +53,15 @@ class AuthController extends Controller
                 'email' => ['The provided credentials are incorrect or user may not exist.'],
 
             ]);
+        }
+
+                $userAge = Carbon::parse($user->birthday)->diffInYears(Carbon::now());
+
+        if(13 > $userAge or $userAge > 35) {
+
+            return response()->json([
+                'message' => 'Sorry your are not allowed anymore in the community',
+            ], 403);
         }
 
         $token = $user->createToken('api-token')->plainTextToken;
