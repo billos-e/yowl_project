@@ -154,7 +154,7 @@ class AvisController extends Controller
      */
     public function destroy(Avis $avis)
     {
-        if ($avis->user_id !== auth()->id() && auth()->user()->role !== 'admin') {
+        if ($avis->user_id !== auth()->id() && auth()->user()->is_admin !== 1) {
             return response()->json(['message' => 'Unauthorized'], 403);
         }
 
