@@ -217,7 +217,6 @@ onMounted(async () => {
       </header>
 
       <div class="p-4 sm:p-6 lg:p-8 max-w-6xl mx-auto">
-        <!-- En-tête avec statistiques -->
         <div v-if="activeView === 'posts'" class="mb-8">
           <h1 class="text-3xl font-bold text-gray-900 mb-6">Mon Espace Personnel</h1>
 
@@ -237,7 +236,6 @@ onMounted(async () => {
               </div>
             </div>
 
-            <!-- Abonnés (Followers) -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition cursor-pointer" @click="setActiveView('followers')">
               <div class="flex items-center justify-between">
                 <div>
@@ -252,7 +250,6 @@ onMounted(async () => {
               </div>
             </div>
 
-            <!-- Suivis (Following) -->
             <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition cursor-pointer" @click="setActiveView('following')">
               <div class="flex items-center justify-between">
                 <div>
@@ -269,7 +266,6 @@ onMounted(async () => {
           </div>
         </div>
 
-        <!-- Vue: Mes Publications -->
         <section v-if="activeView === 'posts'">
           <div class="flex items-center justify-between mb-6">
             <h2 class="text-2xl font-bold text-gray-900">Mes Publications</h2>
@@ -283,29 +279,22 @@ onMounted(async () => {
           <AvisListforUser :id="user.id" />
         </section>
 
-        <!-- Vue: Mes Abonnés -->
         <section v-if="activeView === 'followers'">
           <div class="mb-6">
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnés</h2>
             <p class="text-gray-600">{{ stats.followers }} personne(s) vous suit</p>
           </div>
-          <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <FollowersList :profileId="user.id" />
-          </div>
         </section>
 
-        <!-- Vue: Mes Abonnements -->
         <section v-if="activeView === 'following'">
           <div class="mb-6">
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Mes Abonnements</h2>
             <p class="text-gray-600">Vous suivez {{ stats.following }} personne(s)</p>
           </div>
-          <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
             <FollowingsList :profileId="user.id" />
-          </div>
         </section>
 
-        <!-- Vue: Découvrir des utilisateurs -->
         <section v-if="activeView === 'users'">
           <div class="mb-6">
             <h2 class="text-2xl font-bold text-gray-900 mb-2">Découvrir des utilisateurs</h2>
@@ -319,7 +308,6 @@ onMounted(async () => {
                 <p class="text-gray-500 mt-3 text-sm">Chargement des utilisateurs...</p>
               </div>
 
-              <!-- Empty state -->
               <div v-else-if="allUsers.length === 0" class="text-center py-12">
                 <svg class="w-16 h-16 text-gray-300 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
@@ -328,7 +316,6 @@ onMounted(async () => {
                 <p class="text-gray-400 text-sm mt-1">Total users: {{ store.usersList?.length || 0 }}</p>
               </div>
 
-              <!-- Users list -->
               <div
                   v-else
                   v-for="u in allUsers"
