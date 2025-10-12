@@ -122,9 +122,8 @@ const handle = async () => {
               </div>
             </div>
 
-            <!-- Quick Actions -->
             <div class="bg-gradient-to-br from-purple-500 to-purple-600 rounded-lg shadow-sm p-6 text-white">
-              <h3 class="font-bold mb-2">💡 Astuce</h3>
+              <h3 class="font-bold mb-2"> Astuce</h3>
               <p class="text-sm text-purple-100 mb-4">
                 Utilisez les filtres pour trouver rapidement les avis qui vous intéressent !
               </p>
@@ -138,9 +137,7 @@ const handle = async () => {
           </div>
         </aside>
 
-        <!-- Contenu Principal -->
         <main class="lg:col-span-6">
-          <!-- Header avec recherche -->
           <div class="bg-white rounded-lg shadow-sm border border-gray-200 mb-4 p-5">
             <div class="flex items-center justify-between mb-4">
               <h2 class="text-xl font-bold text-gray-900">Tous les avis</h2>
@@ -180,12 +177,7 @@ const handle = async () => {
               </div>
               <h3 class="text-lg font-semibold text-gray-900 mb-2">Aucun avis trouvé</h3>
               <p class="text-gray-500 mb-6">Essayez de modifier vos filtres ou votre recherche</p>
-              <button
-                  @click="resetFilters"
-                  class="text-purple-600 hover:text-purple-700 font-medium text-sm"
-              >
-                Réinitialiser les filtres
-              </button>
+
             </div>
 
             <avisCard
