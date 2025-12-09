@@ -56,7 +56,7 @@ class AuthController extends Controller
             ]);
         }
 
-        $userAge = Carbon::parse($user->birthday)->diffInYears(Carbon::now());
+                $userAge = Carbon::parse($user->birthday)->diffInYears(Carbon::now());
 
         if(13 > $userAge or $userAge > 35) {
 
