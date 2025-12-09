@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\ValidationException;
 use App\Models\User;
 use Carbon\Carbon;
+
 class AuthController extends Controller
 {
     public function register(Request $request)

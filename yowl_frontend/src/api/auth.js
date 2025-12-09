@@ -30,6 +30,7 @@ export default {
         } catch (e) {
             this.error = e.response?.data?.message || e.message;
             console.log(this.error);
+            if(e.status == 403) alert(this.error)
             
             return null;
             // throw e;
